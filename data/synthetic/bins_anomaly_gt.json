@@ -1,0 +1,202 @@
+{
+ "image": "data/synthetic/bins_anomaly.jpg",
+ "synthetic": true,
+ "shelf_id": "C",
+ "kind": "compartments",
+ "size_wh": [
+  1125,
+  750
+ ],
+ "rows": [
+  {
+   "row": "L1",
+   "label": "黄金视线层",
+   "band": [
+    43,
+    177
+   ]
+  },
+  {
+   "row": "L2",
+   "label": "顺手层",
+   "band": [
+    210,
+    343
+   ]
+  },
+  {
+   "row": "L3",
+   "label": "分享层",
+   "band": [
+    376,
+    510
+   ]
+  },
+  {
+   "row": "L4",
+   "label": "底层",
+   "band": [
+    543,
+    676
+   ]
+  }
+ ],
+ "compartments": [
+  {
+   "id": "L1-C1",
+   "row_index": 0,
+   "col": 1,
+   "expected": "lays_original",
+   "actual": "lays_cucumber",
+   "bin_box": [
+    78,
+    46,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L1-C2",
+   "row_index": 0,
+   "col": 2,
+   "expected": "lays_cucumber",
+   "actual": "lays_cucumber",
+   "bin_box": [
+    408,
+    46,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L1-C3",
+   "row_index": 0,
+   "col": 3,
+   "expected": "xiangbala_egg",
+   "actual": "xiangbala_egg",
+   "bin_box": [
+    738,
+    46,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L2-C1",
+   "row_index": 1,
+   "col": 1,
+   "expected": "xiangbala_egg",
+   "actual": "xiangbala_egg",
+   "bin_box": [
+    78,
+    213,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L2-C2",
+   "row_index": 1,
+   "col": 2,
+   "expected": "oreo_original",
+   "actual": "oreo_original",
+   "bin_box": [
+    408,
+    213,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L2-C3",
+   "row_index": 1,
+   "col": 3,
+   "expected": "lays_original",
+   "actual": null,
+   "bin_box": [
+    738,
+    213,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L3-C1",
+   "row_index": 2,
+   "col": 1,
+   "expected": "lays_cucumber",
+   "actual": "lays_cucumber",
+   "bin_box": [
+    78,
+    379,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L3-C2",
+   "row_index": 2,
+   "col": 2,
+   "expected": "lays_original",
+   "actual": "xiangbala_egg",
+   "bin_box": [
+    408,
+    379,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L3-C3",
+   "row_index": 2,
+   "col": 3,
+   "expected": "oreo_original",
+   "actual": "oreo_original",
+   "bin_box": [
+    738,
+    379,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L4-C1",
+   "row_index": 3,
+   "col": 1,
+   "expected": "oreo_original",
+   "actual": null,
+   "bin_box": [
+    78,
+    546,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L4-C2",
+   "row_index": 3,
+   "col": 2,
+   "expected": "xiangbala_egg",
+   "actual": "xiangbala_egg",
+   "bin_box": [
+    408,
+    546,
+    318,
+    129
+   ]
+  },
+  {
+   "id": "L4-C3",
+   "row_index": 3,
+   "col": 3,
+   "expected": "lays_cucumber",
+   "actual": "lays_cucumber",
+   "bin_box": [
+    738,
+    546,
+    318,
+    129
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "shelf_id": "C",
+  "name": "零食专卖店 · 分格堆叠货架（示意）",
+  "kind": "compartments",
+  "view": "front",
+  "grid": {"rows": 4, "compartments_per_row": 3},
+  "rows": [
+    {
+      "row": "L1", "label": "黄金视线层",
+      "compartments": [
+        {"id": "L1-C1", "sku": "lays_original"},
+        {"id": "L1-C2", "sku": "lays_cucumber"},
+        {"id": "L1-C3", "sku": "xiangbala_egg"}
+      ]
+    },
+    {
+      "row": "L2", "label": "顺手层",
+      "compartments": [
+        {"id": "L2-C1", "sku": "xiangbala_egg"},
+        {"id": "L2-C2", "sku": "oreo_original"},
+        {"id": "L2-C3", "sku": "lays_original"}
+      ]
+    },
+    {
+      "row": "L3", "label": "分享层",
+      "compartments": [
+        {"id": "L3-C1", "sku": "lays_cucumber"},
+        {"id": "L3-C2", "sku": "lays_original"},
+        {"id": "L3-C3", "sku": "oreo_original"}
+      ]
+    },
+    {
+      "row": "L4", "label": "底层",
+      "compartments": [
+        {"id": "L4-C1", "sku": "oreo_original"},
+        {"id": "L4-C2", "sku": "xiangbala_egg"},
+        {"id": "L4-C3", "sku": "lays_cucumber"}
+      ]
+    }
+  ],
+  "notes": "识别单位=隔间（堆位），不是单件包装。每个隔间内堆放多件同一种 SKU（散放/叠放）。隔间内主导 SKU = 计划 SKU → 正确；不一致 → 错放；空隔间或低置信 → 缺货 / 待复核。"
+}

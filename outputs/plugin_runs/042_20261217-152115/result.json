@@ -1,0 +1,78 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\shelf_target\\042.jpg",
+  "width": 800,
+  "height": 1067
+ },
+ "evaluation": {
+  "mode": "recognition_only",
+  "planogram": null,
+  "shelf_id": null
+ },
+ "layout": {
+  "bands": [
+   [
+    0,
+    1067
+   ]
+  ],
+  "pitch": 789.0,
+  "span": [
+   0,
+   799
+  ],
+  "n_per_band": 1,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 6.32
+ },
+ "summary": {
+  "detected_slots": 1,
+  "judgments": {
+   "未评估": 1
+  },
+  "mean_confidence": 0.8352,
+  "position_evaluated": false,
+  "incorrect_slots": [],
+  "layers": [
+   {
+    "band": 1,
+    "top": 0,
+    "bottom": 1067,
+    "detected": 1,
+    "expected": null,
+    "predictions": {
+     "oreo_original": 1
+    }
+   }
+  ],
+  "min_confidence": 0.55
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 355,
+   "box": [
+    0,
+    609,
+    800,
+    426
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.8352,
+   "expected": null,
+   "judgment": "未评估"
+  }
+ ],
+ "warnings": [
+  "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+  "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+ ],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\042_20261217-152115\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\042_20261217-152115\\result.json"
+ }
+}

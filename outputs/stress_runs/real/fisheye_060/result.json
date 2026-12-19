@@ -1,0 +1,87 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_distort\\060.jpg",
+  "width": 684,
+  "height": 513
+ },
+ "reliability": {
+  "layout_reliable": false,
+  "reasons": [
+   "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架",
+   "排面节距估计异常（每层格数 < 2）"
+  ]
+ },
+ "evaluation": {
+  "mode": "recognition_only",
+  "planogram": null,
+  "shelf_id": null
+ },
+ "layout": {
+  "bands": [
+   [
+    0,
+    513
+   ]
+  ],
+  "pitch": 553.0,
+  "span": [
+   170,
+   597
+  ],
+  "n_per_band": 1,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 1.45
+ },
+ "summary": {
+  "detected_slots": 1,
+  "judgments": {
+   "未评估": 1
+  },
+  "mean_confidence": 0.0523,
+  "position_evaluated": false,
+  "incorrect_slots": [],
+  "layers": [
+   {
+    "band": 1,
+    "top": 0,
+    "bottom": 513,
+    "detected": 1,
+    "expected": null,
+    "predictions": {
+     "未检出": 1
+    }
+   }
+  ],
+  "min_confidence": 0.55,
+  "review_threshold": 0.85,
+  "low_confidence_slots": []
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 419,
+   "box": [
+    209,
+    293,
+    420,
+    205
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0523,
+   "expected": null,
+   "judgment": "未评估"
+  }
+ ],
+ "warnings": [
+  "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+  "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+ ],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\fisheye_060\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\fisheye_060\\result.json"
+ }
+}

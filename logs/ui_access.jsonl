@@ -1,0 +1,15 @@
+{"ts":"2026-12-17T07:50:51.682Z","event":"status"}
+{"ts":"2026-12-17T07:56:20.124Z","event":"status"}
+{"ts":"2026-12-17T07:58:27.550Z","event":"status"}
+{"ts":"2026-12-17T07:58:41.969Z","event":"status"}
+{"ts":"2026-12-17T07:58:51.170Z","event":"status"}
+{"ts":"2026-12-17T07:58:51.783Z","event":"check","run_id":"bins_anomaly_20261217-155851","image":"C:\\Users\\ling'jiang\\Desktop\\模型\\data\\synthetic\\bins_anomaly.jpg","judgments":{"错放":2,"正确":8,"未检出":2}}
+{"ts":"2026-12-17T08:02:54.567Z","event":"status"}
+{"ts":"2026-12-17T08:05:53.954Z","event":"validate","predicted":"oreo_original","confidence":99.77}
+{"ts":"2026-12-17T08:05:54.318Z","event":"validate","predicted":"xiangbala_egg","confidence":100}
+{"ts":"2026-12-17T08:06:47.720Z","event":"validate","predicted":"oreo_original","confidence":99.77}
+{"ts":"2026-12-17T08:06:48.168Z","event":"validate","predicted":"xiangbala_egg","confidence":100}
+{"ts":"2026-12-17T08:06:48.263Z","event":"status"}
+{"ts":"2026-12-17T08:06:48.809Z","event":"check","run_id":"bins_anomaly_20261217-160648","image":"C:\\Users\\ling'jiang\\Desktop\\模型\\data\\synthetic\\bins_anomaly.jpg","judgments":{"错放":2,"正确":8,"未检出":2}}
+{"ts":"2026-12-17T08:16:28.197Z","event":"validate","predicted":"xiangbala_egg","confidence":100}
+{"ts":"2026-12-17T08:18:56.009Z","event":"validate","predicted":"xiangbala_egg","confidence":100}

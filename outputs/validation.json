@@ -1,0 +1,2086 @@
+{
+ "real_lays_shelf": {
+  "tag": "real_lays_shelf",
+  "image": "data/raw/shelf_target/012.jpg",
+  "mode": "automatic (layers -> pitch/grid -> per-cell classifier)",
+  "slots_detected": 21,
+  "expected_per_band": [
+   "lays_original",
+   "lays_original",
+   "lays_cucumber"
+  ],
+  "judgments": {
+   "正确": 21
+  },
+  "mean_score": 0.9638,
+  "detected_per_band": {
+   "0": 7,
+   "1": 7,
+   "2": 7
+  },
+  "rows": [
+   {
+    "slot": "R1-01",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     9,
+     9,
+     84,
+     124
+    ],
+    "cx": 57,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-02",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9984,
+    "probs": [
+     0.998,
+     0.0,
+     0.0,
+     0.0,
+     0.002
+    ],
+    "box": [
+     135,
+     3,
+     84,
+     124
+    ],
+    "cx": 171,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-03",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9985,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     237,
+     9,
+     84,
+     124
+    ],
+    "cx": 285,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-04",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     363,
+     3,
+     84,
+     124
+    ],
+    "cx": 399,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-05",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.999,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     462,
+     3,
+     101,
+     148
+    ],
+    "cx": 513,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-06",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     591,
+     9,
+     84,
+     124
+    ],
+    "cx": 627,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R1-07",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     657,
+     3,
+     93,
+     137
+    ],
+    "cx": 741,
+    "band_box": [
+     0,
+     156
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-01",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     9,
+     192,
+     94,
+     138
+    ],
+    "cx": 63,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-02",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     134,
+     186,
+     85,
+     125
+    ],
+    "cx": 177,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-03",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     248,
+     186,
+     85,
+     125
+    ],
+    "cx": 291,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-04",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9992,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     368,
+     192,
+     85,
+     125
+    ],
+    "cx": 405,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-05",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     482,
+     186,
+     85,
+     125
+    ],
+    "cx": 519,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-06",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     596,
+     186,
+     85,
+     125
+    ],
+    "cx": 633,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R2-07",
+    "expected": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     665,
+     186,
+     85,
+     125
+    ],
+    "cx": 747,
+    "band_box": [
+     183,
+     340
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-01",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9849,
+    "probs": [
+     0.004,
+     0.985,
+     0.0,
+     0.0,
+     0.011
+    ],
+    "box": [
+     27,
+     373,
+     84,
+     123
+    ],
+    "cx": 63,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-02",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9547,
+    "probs": [
+     0.013,
+     0.955,
+     0.0,
+     0.0,
+     0.032
+    ],
+    "box": [
+     129,
+     377,
+     84,
+     123
+    ],
+    "cx": 177,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-03",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.8396,
+    "probs": [
+     0.011,
+     0.84,
+     0.0,
+     0.0,
+     0.149
+    ],
+    "box": [
+     255,
+     373,
+     84,
+     123
+    ],
+    "cx": 291,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-04",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9046,
+    "probs": [
+     0.034,
+     0.905,
+     0.0,
+     0.004,
+     0.058
+    ],
+    "box": [
+     363,
+     377,
+     84,
+     123
+    ],
+    "cx": 405,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-05",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9732,
+    "probs": [
+     0.008,
+     0.973,
+     0.0,
+     0.0,
+     0.019
+    ],
+    "box": [
+     471,
+     377,
+     84,
+     123
+    ],
+    "cx": 519,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-06",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9552,
+    "probs": [
+     0.018,
+     0.955,
+     0.0,
+     0.0,
+     0.026
+    ],
+    "box": [
+     600,
+     378,
+     77,
+     114
+    ],
+    "cx": 633,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   },
+   {
+    "slot": "R3-07",
+    "expected": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.6395,
+    "probs": [
+     0.18,
+     0.639,
+     0.0,
+     0.132,
+     0.048
+    ],
+    "box": [
+     666,
+     377,
+     84,
+     123
+    ],
+    "cx": 747,
+    "band_box": [
+     370,
+     500
+    ],
+    "judgment": "正确"
+   }
+  ],
+  "layout_log": {
+   "bands": [
+    [
+     0,
+     156
+    ],
+    [
+     183,
+     340
+    ],
+    [
+     370,
+     500
+    ]
+   ],
+   "pitch_est": 114.0,
+   "span": [
+    0,
+    749
+   ],
+   "n_est": 7,
+   "seconds": 2.3
+  }
+ },
+ "synthetic_correct": {
+  "tag": "synthetic_correct",
+  "image": "data/synthetic/synthetic_correct.jpg",
+  "mode": "automatic (layers -> pitch/grid -> per-cell classifier)",
+  "slots_total_gt": 32,
+  "slots_detected": 32,
+  "slots_missing": [],
+  "occupied_gt": 32,
+  "classification_correct": 32,
+  "classification_accuracy": 1.0,
+  "judgments": {
+   "正确": 32
+  },
+  "anomalies_gt": 0,
+  "anomalies_caught": 0,
+  "false_alarm_slots": [],
+  "anomaly_slots": [],
+  "rows": [
+   {
+    "slot": "L1-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9997,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     93,
+     38,
+     84,
+     124
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-02",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9992,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     217,
+     38,
+     84,
+     124
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     341,
+     44,
+     84,
+     124
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-04",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9992,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     454,
+     44,
+     93,
+     136
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9927,
+    "probs": [
+     0.0,
+     0.993,
+     0.0,
+     0.0,
+     0.007
+    ],
+    "box": [
+     572,
+     44,
+     93,
+     136
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.977,
+    "probs": [
+     0.0,
+     0.977,
+     0.0,
+     0.0,
+     0.023
+    ],
+    "box": [
+     702,
+     44,
+     93,
+     136
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9905,
+    "probs": [
+     0.0,
+     0.991,
+     0.0,
+     0.0,
+     0.009
+    ],
+    "box": [
+     820,
+     44,
+     93,
+     136
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-08",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9861,
+    "probs": [
+     0.0,
+     0.986,
+     0.0,
+     0.0,
+     0.014
+    ],
+    "box": [
+     950,
+     44,
+     93,
+     136
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     102,
+     205,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-02",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     226,
+     205,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     350,
+     205,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-04",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9992,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     468,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9919,
+    "probs": [
+     0.001,
+     0.992,
+     0.0,
+     0.0,
+     0.007
+    ],
+    "box": [
+     580,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9888,
+    "probs": [
+     0.001,
+     0.989,
+     0.0,
+     0.0,
+     0.011
+    ],
+    "box": [
+     710,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9846,
+    "probs": [
+     0.0,
+     0.985,
+     0.0,
+     0.0,
+     0.015
+    ],
+    "box": [
+     834,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-08",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9896,
+    "probs": [
+     0.0,
+     0.99,
+     0.0,
+     0.0,
+     0.01
+    ],
+    "box": [
+     958,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-01",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9839,
+    "probs": [
+     0.0,
+     0.0,
+     0.984,
+     0.0,
+     0.016
+    ],
+    "box": [
+     76,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-02",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9808,
+    "probs": [
+     0.0,
+     0.0,
+     0.981,
+     0.0,
+     0.019
+    ],
+    "box": [
+     200,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-03",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9763,
+    "probs": [
+     0.0,
+     0.0,
+     0.976,
+     0.0,
+     0.024
+    ],
+    "box": [
+     324,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-04",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9554,
+    "probs": [
+     0.0,
+     0.0,
+     0.955,
+     0.0,
+     0.044
+    ],
+    "box": [
+     440,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-05",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9814,
+    "probs": [
+     0.0,
+     0.0,
+     0.981,
+     0.0,
+     0.018
+    ],
+    "box": [
+     572,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-06",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9812,
+    "probs": [
+     0.0,
+     0.0,
+     0.981,
+     0.0,
+     0.019
+    ],
+    "box": [
+     696,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-07",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9741,
+    "probs": [
+     0.0,
+     0.0,
+     0.974,
+     0.0,
+     0.026
+    ],
+    "box": [
+     812,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-08",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9827,
+    "probs": [
+     0.0,
+     0.0,
+     0.983,
+     0.0,
+     0.017
+    ],
+    "box": [
+     944,
+     451,
+     118,
+     58
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     102,
+     543,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-02",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9996,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     226,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     345,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-04",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9996,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     469,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9957,
+    "probs": [
+     0.0,
+     0.996,
+     0.0,
+     0.0,
+     0.004
+    ],
+    "box": [
+     580,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9902,
+    "probs": [
+     0.0,
+     0.99,
+     0.0,
+     0.0,
+     0.01
+    ],
+    "box": [
+     710,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9866,
+    "probs": [
+     0.001,
+     0.987,
+     0.0,
+     0.0,
+     0.012
+    ],
+    "box": [
+     828,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-08",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9866,
+    "probs": [
+     0.0,
+     0.987,
+     0.0,
+     0.0,
+     0.013
+    ],
+    "box": [
+     958,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   }
+  ],
+  "layout_log": {
+   "bands": [
+    [
+     35,
+     190
+    ],
+    [
+     202,
+     343
+    ],
+    [
+     366,
+     513
+    ],
+    [
+     535,
+     676
+    ]
+   ],
+   "pitch_est": 124.0,
+   "span": [
+    48,
+    1089
+   ],
+   "n_est": 8,
+   "seconds": 3.72
+  }
+ },
+ "synthetic_anomaly": {
+  "tag": "synthetic_anomaly",
+  "image": "data/synthetic/synthetic_anomaly.jpg",
+  "mode": "automatic (layers -> pitch/grid -> per-cell classifier)",
+  "slots_total_gt": 32,
+  "slots_detected": 32,
+  "slots_missing": [],
+  "occupied_gt": 30,
+  "classification_correct": 30,
+  "classification_accuracy": 1.0,
+  "judgments": {
+   "正确": 28,
+   "错放": 2,
+   "缺货": 2
+  },
+  "anomalies_gt": 4,
+  "anomalies_caught": 4,
+  "false_alarm_slots": [],
+  "anomaly_slots": [
+   "L1-02",
+   "L1-06",
+   "L2-04",
+   "L4-08"
+  ],
+  "rows": [
+   {
+    "slot": "L1-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9991,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     91,
+     44,
+     88,
+     130
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-02",
+    "expected": "lays_original",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.967,
+    "probs": [
+     0.001,
+     0.967,
+     0.0,
+     0.0,
+     0.032
+    ],
+    "box": [
+     212,
+     38,
+     95,
+     140
+    ],
+    "judgment": "错放",
+    "caught": true
+   },
+   {
+    "slot": "L1-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     343,
+     38,
+     80,
+     118
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-04",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9994,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     461,
+     38,
+     80,
+     118
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9884,
+    "probs": [
+     0.0,
+     0.988,
+     0.0,
+     0.0,
+     0.011
+    ],
+    "box": [
+     578,
+     44,
+     95,
+     140
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     715,
+     38,
+     80,
+     118
+    ],
+    "judgment": "错放",
+    "caught": true
+   },
+   {
+    "slot": "L1-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9935,
+    "probs": [
+     0.0,
+     0.993,
+     0.0,
+     0.0,
+     0.006
+    ],
+    "box": [
+     832,
+     44,
+     95,
+     140
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L1-08",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9832,
+    "probs": [
+     0.0,
+     0.983,
+     0.0,
+     0.0,
+     0.016
+    ],
+    "box": [
+     959,
+     44,
+     88,
+     130
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     96,
+     205,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-02",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     217,
+     210,
+     84,
+     124
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     332,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-04",
+    "expected": "lays_original",
+    "actual": null,
+    "pred": null,
+    "score": 0.0005,
+    "probs": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.999
+    ],
+    "box": [
+     433,
+     261,
+     159,
+     78
+    ],
+    "judgment": "缺货",
+    "caught": true
+   },
+   {
+    "slot": "L2-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9852,
+    "probs": [
+     0.001,
+     0.985,
+     0.0,
+     0.0,
+     0.014
+    ],
+    "box": [
+     574,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9924,
+    "probs": [
+     0.001,
+     0.992,
+     0.0,
+     0.0,
+     0.007
+    ],
+    "box": [
+     710,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9901,
+    "probs": [
+     0.0,
+     0.99,
+     0.0,
+     0.0,
+     0.01
+    ],
+    "box": [
+     834,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L2-08",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9941,
+    "probs": [
+     0.0,
+     0.994,
+     0.0,
+     0.0,
+     0.006
+    ],
+    "box": [
+     952,
+     210,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-01",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9852,
+    "probs": [
+     0.0,
+     0.0,
+     0.985,
+     0.0,
+     0.015
+    ],
+    "box": [
+     75,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-02",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9846,
+    "probs": [
+     0.0,
+     0.0,
+     0.985,
+     0.0,
+     0.015
+    ],
+    "box": [
+     191,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-03",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9754,
+    "probs": [
+     0.0,
+     0.0,
+     0.975,
+     0.0,
+     0.025
+    ],
+    "box": [
+     315,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-04",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9747,
+    "probs": [
+     0.0,
+     0.0,
+     0.975,
+     0.0,
+     0.025
+    ],
+    "box": [
+     455,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-05",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9861,
+    "probs": [
+     0.0,
+     0.0,
+     0.986,
+     0.0,
+     0.014
+    ],
+    "box": [
+     571,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-06",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9786,
+    "probs": [
+     0.0,
+     0.0,
+     0.979,
+     0.0,
+     0.021
+    ],
+    "box": [
+     687,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-07",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9812,
+    "probs": [
+     0.0,
+     0.0,
+     0.981,
+     0.0,
+     0.019
+    ],
+    "box": [
+     819,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L3-08",
+    "expected": "oreo_original",
+    "actual": "oreo_original",
+    "pred": "oreo_original",
+    "score": 0.9767,
+    "probs": [
+     0.0,
+     0.0,
+     0.977,
+     0.0,
+     0.023
+    ],
+    "box": [
+     943,
+     453,
+     120,
+     59
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-01",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9998,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     96,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-02",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     208,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-03",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9995,
+    "probs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "box": [
+     344,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-04",
+    "expected": "lays_original",
+    "actual": "lays_original",
+    "pred": "lays_original",
+    "score": 0.9993,
+    "probs": [
+     0.999,
+     0.0,
+     0.0,
+     0.0,
+     0.001
+    ],
+    "box": [
+     468,
+     538,
+     76,
+     112
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-05",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9876,
+    "probs": [
+     0.0,
+     0.988,
+     0.0,
+     0.0,
+     0.012
+    ],
+    "box": [
+     580,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-06",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9825,
+    "probs": [
+     0.001,
+     0.982,
+     0.0,
+     0.0,
+     0.017
+    ],
+    "box": [
+     710,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-07",
+    "expected": "lays_cucumber",
+    "actual": "lays_cucumber",
+    "pred": "lays_cucumber",
+    "score": 0.9865,
+    "probs": [
+     0.0,
+     0.986,
+     0.0,
+     0.0,
+     0.013
+    ],
+    "box": [
+     834,
+     543,
+     90,
+     133
+    ],
+    "judgment": "正确",
+    "caught": false
+   },
+   {
+    "slot": "L4-08",
+    "expected": "lays_cucumber",
+    "actual": null,
+    "pred": null,
+    "score": 0.0011,
+    "probs": [
+     0.0,
+     0.0,
+     0.001,
+     0.001,
+     0.998
+    ],
+    "box": [
+     929,
+     575,
+     159,
+     78
+    ],
+    "judgment": "缺货",
+    "caught": true
+   }
+  ],
+  "layout_log": {
+   "bands": [
+    [
+     35,
+     183
+    ],
+    [
+     202,
+     343
+    ],
+    [
+     368,
+     516
+    ],
+    [
+     535,
+     676
+    ]
+   ],
+   "pitch_est": 124.0,
+   "span": [
+    48,
+    1089
+   ],
+   "n_est": 8,
+   "seconds": 3.42
+  }
+ },
+ "meta": {
+  "finished": "2026-12-17T15:38:12",
+  "seconds": 9.5,
+  "model": "models/sku_clf.npz"
+ }
+}

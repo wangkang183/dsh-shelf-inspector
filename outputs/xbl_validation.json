@@ -1,0 +1,605 @@
+{
+ "generated": "2026-12-17T15:40:18",
+ "threshold": 0.55,
+ "classes": [
+  "lays_original",
+  "lays_cucumber",
+  "oreo_original",
+  "xiangbala_egg",
+  "other"
+ ],
+ "model_val_accuracy": 0.9642857142857143,
+ "same_design": [
+  {
+   "id": "xbl_gold053_tight",
+   "desc": "xbl_gold/053.jpg 单包白底→紧裁",
+   "expected": "xiangbala_egg",
+   "top": "xiangbala_egg",
+   "score": 0.9997,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.9997
+    },
+    {
+     "class": "other",
+     "prob": 0.0003
+    },
+    {
+     "class": "lays_cucumber",
+     "prob": 0.0
+    }
+   ],
+   "correct": true,
+   "size_wh": [
+    329,
+    341
+   ]
+  },
+  {
+   "id": "xbl_030_a",
+   "desc": "xbl_shelf2/030.jpg ROI a（左上金色区为主）",
+   "expected": "xiangbala_egg",
+   "top": "lays_original",
+   "score": 0.9591,
+   "accepted": true,
+   "pred": "lays_original",
+   "top3": [
+    {
+     "class": "lays_original",
+     "prob": 0.9591
+    },
+    {
+     "class": "other",
+     "prob": 0.0403
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.0006
+    }
+   ],
+   "correct": false,
+   "size_wh": [
+    250,
+    260
+   ]
+  },
+  {
+   "id": "xbl_030_b",
+   "desc": "xbl_shelf2/030.jpg ROI b（金色区为主）",
+   "expected": "xiangbala_egg",
+   "top": "lays_original",
+   "score": 0.9926,
+   "accepted": true,
+   "pred": "lays_original",
+   "top3": [
+    {
+     "class": "lays_original",
+     "prob": 0.9926
+    },
+    {
+     "class": "other",
+     "prob": 0.0074
+    },
+    {
+     "class": "lays_cucumber",
+     "prob": 0.0
+    }
+   ],
+   "correct": false,
+   "size_wh": [
+    250,
+    280
+   ]
+  },
+  {
+   "id": "xbl_030_c",
+   "desc": "xbl_shelf2/030.jpg ROI c（含蛋窗/黑底）",
+   "expected": "xiangbala_egg",
+   "top": "xiangbala_egg",
+   "score": 0.5385,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.5385
+    },
+    {
+     "class": "other",
+     "prob": 0.4272
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.0222
+    }
+   ],
+   "correct": false,
+   "size_wh": [
+    250,
+    290
+   ]
+  },
+  {
+   "id": "xbl_030_d",
+   "desc": "xbl_shelf2/030.jpg ROI d（多包重叠）",
+   "expected": "xiangbala_egg",
+   "top": "xiangbala_egg",
+   "score": 0.5635,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.5635
+    },
+    {
+     "class": "other",
+     "prob": 0.2768
+    },
+    {
+     "class": "lays_original",
+     "prob": 0.158
+    }
+   ],
+   "correct": true,
+   "size_wh": [
+    290,
+    280
+   ]
+  },
+  {
+   "id": "xbl_030_full",
+   "desc": "xbl_shelf2/030.jpg 整图（多包+文字贴片）",
+   "expected": "xiangbala_egg",
+   "top": "other",
+   "score": 0.9246,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.9246
+    },
+    {
+     "class": "lays_original",
+     "prob": 0.0709
+    },
+    {
+     "class": "lays_cucumber",
+     "prob": 0.0028
+    }
+   ],
+   "correct": false,
+   "size_wh": [
+    800,
+    1067
+   ]
+  }
+ ],
+ "other_design_variants": [
+  {
+   "id": "xbl_shelf2/018.jpg",
+   "desc": "黑袋白字/黄边：京叶 XiangBaLao 单包手持",
+   "expected": "other (非本 SKU)",
+   "top": "xiangbala_egg",
+   "score": 0.9344,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.9344
+    },
+    {
+     "class": "other",
+     "prob": 0.0629
+    },
+    {
+     "class": "lays_cucumber",
+     "prob": 0.0023
+    }
+   ],
+   "correct_rejection": false,
+   "false_positive_as": "xiangbala_egg"
+  },
+  {
+   "id": "xbl_shelf2/071.jpg",
+   "desc": "箱内黑色『乡巴佬』袋堆叠（另一版式）",
+   "expected": "other (非本 SKU)",
+   "top": "xiangbala_egg",
+   "score": 0.8236,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.8236
+    },
+    {
+     "class": "other",
+     "prob": 0.132
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.0377
+    }
+   ],
+   "correct_rejection": false,
+   "false_positive_as": "xiangbala_egg"
+  },
+  {
+   "id": "xbl_shelf2/133.jpg",
+   "desc": "黑袋红色 XiangBaLao 堆叠",
+   "expected": "other (非本 SKU)",
+   "top": "other",
+   "score": 0.7934,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.7934
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.1956
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.0089
+    }
+   ],
+   "correct_rejection": true,
+   "false_positive_as": null
+  },
+  {
+   "id": "xbl_shelf3/034.jpg",
+   "desc": "经典红黑『香卤蛋』袋 + 卤蛋碗",
+   "expected": "other (非本 SKU)",
+   "top": "other",
+   "score": 0.7841,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.7841
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.1214
+    },
+    {
+     "class": "lays_original",
+     "prob": 0.093
+    }
+   ],
+   "correct_rejection": true,
+   "false_positive_as": null
+  },
+  {
+   "id": "xbl_gold/051.jpg",
+   "desc": "黑/蓝白字 XiangBaLao 整箱堆叠",
+   "expected": "other (非本 SKU)",
+   "top": "xiangbala_egg",
+   "score": 0.6267,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.6267
+    },
+    {
+     "class": "other",
+     "prob": 0.32
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.0494
+    }
+   ],
+   "correct_rejection": false,
+   "false_positive_as": "xiangbala_egg"
+  },
+  {
+   "id": "xbl_gold/043.jpg",
+   "desc": "蓝黑包装袋堆叠",
+   "expected": "other (非本 SKU)",
+   "top": "oreo_original",
+   "score": 0.7254,
+   "accepted": true,
+   "pred": "oreo_original",
+   "top3": [
+    {
+     "class": "oreo_original",
+     "prob": 0.7254
+    },
+    {
+     "class": "other",
+     "prob": 0.2717
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.0027
+    }
+   ],
+   "correct_rejection": false,
+   "false_positive_as": "oreo_original"
+  },
+  {
+   "id": "xbl_gold/052.jpg",
+   "desc": "曹记背面/单包深色",
+   "expected": "other (非本 SKU)",
+   "top": "other",
+   "score": 0.9948,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.9948
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.0033
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.0018
+    }
+   ],
+   "correct_rejection": true,
+   "false_positive_as": null
+  },
+  {
+   "id": "xbl_ref/000.jpg",
+   "desc": "经典红黑『香卤蛋』+ 卤蛋碗",
+   "expected": "other (非本 SKU)",
+   "top": "other",
+   "score": 0.7841,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.7841
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.1214
+    },
+    {
+     "class": "lays_original",
+     "prob": 0.093
+    }
+   ],
+   "correct_rejection": true,
+   "false_positive_as": null
+  },
+  {
+   "id": "xbl_ref/001.jpg",
+   "desc": "黑袋『京叶 XiangBaLao』多包 + 卤蛋",
+   "expected": "other (非本 SKU)",
+   "top": "other",
+   "score": 0.9077,
+   "accepted": false,
+   "pred": null,
+   "top3": [
+    {
+     "class": "other",
+     "prob": 0.9077
+    },
+    {
+     "class": "oreo_original",
+     "prob": 0.0767
+    },
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.0155
+    }
+   ],
+   "correct_rejection": true,
+   "false_positive_as": null
+  }
+ ],
+ "reference": {
+  "image": "data/raw/xbl_shelf2/051.jpg",
+  "in_sample_pred": {
+   "top": "xiangbala_egg",
+   "score": 0.9708,
+   "accepted": true,
+   "pred": "xiangbala_egg",
+   "top3": [
+    {
+     "class": "xiangbala_egg",
+     "prob": 0.9708
+    },
+    {
+     "class": "other",
+     "prob": 0.029
+    },
+    {
+     "class": "lays_original",
+     "prob": 0.0002
+    }
+   ]
+  },
+  "family_pct": {
+   "红色": 3.5,
+   "橙色": 17.3,
+   "黄色": 27.8,
+   "蓝色": 5.0,
+   "粉色": 1.9,
+   "白色/浅灰": 9.7,
+   "黑色/深色": 34.2
+  },
+  "crop_wh": [
+   262,
+   297
+  ],
+  "aspect": 0.882
+ },
+ "synthetic_shelf_B": {
+  "xbl_synthetic_correct": {
+   "detected_slots": 32,
+   "judgments": {
+    "正确": 32
+   },
+   "mean_confidence": 0.9853,
+   "layers": [
+    {
+     "band": 1,
+     "detected": 8,
+     "predictions": {
+      "xiangbala_egg": 8
+     }
+    },
+    {
+     "band": 2,
+     "detected": 8,
+     "predictions": {
+      "lays_original": 4,
+      "lays_cucumber": 4
+     }
+    },
+    {
+     "band": 3,
+     "detected": 8,
+     "predictions": {
+      "oreo_original": 8
+     }
+    },
+    {
+     "band": 4,
+     "detected": 8,
+     "predictions": {
+      "xiangbala_egg": 4,
+      "lays_cucumber": 4
+     }
+    }
+   ],
+   "incorrect_slots": [],
+   "layout_reliable": true
+  },
+  "xbl_synthetic_anomaly": {
+   "detected_slots": 32,
+   "judgments": {
+    "正确": 28,
+    "错放": 2,
+    "未检出": 2
+   },
+   "mean_confidence": 0.927,
+   "layers": [
+    {
+     "band": 1,
+     "detected": 8,
+     "predictions": {
+      "xiangbala_egg": 6,
+      "lays_original": 1,
+      "未检出": 1
+     }
+    },
+    {
+     "band": 2,
+     "detected": 8,
+     "predictions": {
+      "lays_original": 4,
+      "xiangbala_egg": 1,
+      "lays_cucumber": 3
+     }
+    },
+    {
+     "band": 3,
+     "detected": 8,
+     "predictions": {
+      "oreo_original": 8
+     }
+    },
+    {
+     "band": 4,
+     "detected": 8,
+     "predictions": {
+      "未检出": 1,
+      "xiangbala_egg": 3,
+      "lays_cucumber": 4
+     }
+    }
+   ],
+   "incorrect_slots": [
+    {
+     "slot": "L1-02",
+     "expected": "xiangbala_egg",
+     "predicted": "lays_original",
+     "score": 0.9991,
+     "judgment": "错放"
+    },
+    {
+     "slot": "L1-07",
+     "expected": "xiangbala_egg",
+     "predicted": null,
+     "score": 0.0008,
+     "judgment": "未检出"
+    },
+    {
+     "slot": "L2-05",
+     "expected": "lays_cucumber",
+     "predicted": "xiangbala_egg",
+     "score": 0.9996,
+     "judgment": "错放"
+    },
+    {
+     "slot": "L4-01",
+     "expected": "xiangbala_egg",
+     "predicted": null,
+     "score": 0.0016,
+     "judgment": "未检出"
+    }
+   ],
+   "layout_reliable": true
+  }
+ },
+ "regression_previous_scenes": {
+  "real_lays_shelf_012": {
+   "judgments": {
+    "正确": 21
+   },
+   "mean_score": 0.9638
+  },
+  "synthetic_correct": {
+   "judgments": {
+    "正确": 32
+   },
+   "accuracy": 1.0
+  },
+  "synthetic_anomaly": {
+   "judgments": {
+    "正确": 28,
+    "错放": 2,
+    "缺货": 2
+   },
+   "anomalies_caught": 4,
+   "anomalies_gt": 4
+  }
+ },
+ "summary": {
+  "same_design_tight_crops": {
+   "n": 5,
+   "correct_accepted": 2,
+   "top1_equals_xbl": 3,
+   "wrong_lays_original": 2,
+   "low_conf_below_thr": 1
+  },
+  "whole_scene_030": "other",
+  "other_variants": {
+   "n": 9,
+   "correct_rejection": 5,
+   "false_positives": 4,
+   "fp_as_xiangbala": 3,
+   "fp_as_other_sku": 1
+  }
+ }
+}

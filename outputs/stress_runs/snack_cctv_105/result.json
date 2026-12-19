@@ -1,0 +1,97 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\105.jpg",
+  "width": 889,
+  "height": 500
+ },
+ "evaluation": {
+  "mode": "recognition_only",
+  "planogram": null,
+  "shelf_id": null
+ },
+ "layout": {
+  "bands": [
+   [
+    0,
+    500
+   ]
+  ],
+  "pitch": 387.0,
+  "span": [
+   0,
+   888
+  ],
+  "n_per_band": 2,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 2.93
+ },
+ "summary": {
+  "detected_slots": 2,
+  "judgments": {
+   "未评估": 2
+  },
+  "mean_confidence": 0.0591,
+  "position_evaluated": false,
+  "incorrect_slots": [],
+  "layers": [
+   {
+    "band": 1,
+    "top": 0,
+    "bottom": 500,
+    "detected": 2,
+    "expected": null,
+    "predictions": {
+     "未检出": 2
+    }
+   }
+  ],
+  "min_confidence": 0.55,
+  "review_threshold": 0.85,
+  "low_confidence_slots": []
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 213,
+   "box": [
+    28,
+    25,
+    325,
+    475
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0881,
+   "expected": null,
+   "judgment": "未评估"
+  },
+  {
+   "slot": "L1-02",
+   "band": 1,
+   "col": 2,
+   "cx": 600,
+   "box": [
+    450,
+    10,
+    301,
+    440
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0301,
+   "expected": null,
+   "judgment": "未评估"
+  }
+ ],
+ "warnings": [
+  "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+  "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+ ],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\snack_cctv_105\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\snack_cctv_105\\result.json"
+ }
+}

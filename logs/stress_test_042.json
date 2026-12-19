@@ -1,0 +1,17 @@
+{
+ "test": "stress_real_oreo_shelf_042",
+ "image": "data/raw/shelf_target/042.jpg",
+ "note": "倾斜/遮挡/多口味干扰的奥利奥货架实拍；自动层线检测失败（只找到1个全图带），节距估计变成789px→只形成1个格位。未计入验证指标，记录为下一迭代的已知失败样本。",
+ "bands_found": [
+  [
+   0,
+   1067
+  ]
+ ],
+ "pitch_est": 789.0,
+ "n_est": 1,
+ "slots_detected": 1,
+ "predictions": [
+  "oreo_original"
+ ]
+}

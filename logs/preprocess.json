@@ -1,0 +1,98 @@
+{
+ "started": "2026-12-17 15:42:26",
+ "items": [
+  {
+   "sku": "lays_original",
+   "ref_raw": "data/raw/sku_lays_original/000.png",
+   "crop": [
+    456,
+    667
+   ],
+   "aspect": 0.684,
+   "family_pct_top3": [
+    [
+     "黄色",
+     84.4
+    ],
+    [
+     "橙色",
+     6.4
+    ],
+    [
+     "红色",
+     5.0
+    ]
+   ]
+  },
+  {
+   "sku": "lays_cucumber",
+   "ref_raw": "data/raw/sku_lays_cucumber/015.png",
+   "crop": [
+    432,
+    631
+   ],
+   "aspect": 0.685,
+   "family_pct_top3": [
+    [
+     "黄绿",
+     35.0
+    ],
+    [
+     "绿色",
+     33.4
+    ],
+    [
+     "黄色",
+     18.0
+    ]
+   ]
+  },
+  {
+   "sku": "oreo_original",
+   "ref_raw": "data/raw/sku_oreo_baidu/030.jpg",
+   "crop": [
+    466,
+    179
+   ],
+   "aspect": 2.603,
+   "family_pct_top3": [
+    [
+     "蓝色",
+     46.7
+    ],
+    [
+     "黑色/深色",
+     30.4
+    ],
+    [
+     "白色/浅灰",
+     20.4
+    ]
+   ]
+  },
+  {
+   "sku": "xiangbala_egg",
+   "ref_raw": "data/raw/xbl_shelf2/051.jpg",
+   "crop": [
+    262,
+    297
+   ],
+   "aspect": 0.882,
+   "family_pct_top3": [
+    [
+     "黑色/深色",
+     34.2
+    ],
+    [
+     "黄色",
+     27.8
+    ],
+    [
+     "橙色",
+     17.3
+    ]
+   ]
+  }
+ ],
+ "seconds": 1.03
+}

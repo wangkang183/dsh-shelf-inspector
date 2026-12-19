@@ -1,0 +1,120 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\108.jpg",
+  "width": 608,
+  "height": 319
+ },
+ "reliability": {
+  "layout_reliable": false,
+  "reasons": [
+   "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+  ]
+ },
+ "evaluation": {
+  "mode": "recognition_only",
+  "planogram": null,
+  "shelf_id": null
+ },
+ "layout": {
+  "bands": [
+   [
+    0,
+    319
+   ]
+  ],
+  "pitch": 176.0,
+  "span": [
+   0,
+   607
+  ],
+  "n_per_band": 3,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 1.29
+ },
+ "summary": {
+  "detected_slots": 3,
+  "judgments": {
+   "未评估": 3
+  },
+  "mean_confidence": 0.0,
+  "position_evaluated": false,
+  "incorrect_slots": [],
+  "layers": [
+   {
+    "band": 1,
+    "top": 0,
+    "bottom": 319,
+    "detected": 3,
+    "expected": null,
+    "predictions": {
+     "未检出": 3
+    }
+   }
+  ],
+  "min_confidence": 0.55,
+  "review_threshold": 0.85,
+  "low_confidence_slots": []
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 114,
+   "box": [
+    0,
+    182,
+    260,
+    127
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0,
+   "expected": null,
+   "judgment": "未评估"
+  },
+  {
+   "slot": "L1-02",
+   "band": 1,
+   "col": 2,
+   "cx": 290,
+   "box": [
+    83,
+    90,
+    364,
+    178
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0,
+   "expected": null,
+   "judgment": "未评估"
+  },
+  {
+   "slot": "L1-03",
+   "band": 1,
+   "col": 3,
+   "cx": 466,
+   "box": [
+    348,
+    182,
+    260,
+    127
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0001,
+   "expected": null,
+   "judgment": "未评估"
+  }
+ ],
+ "warnings": [
+  "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+  "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+ ],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\108_20261217-152932\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\108_20261217-152932\\result.json"
+ }
+}

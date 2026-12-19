@@ -1,0 +1,697 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\synthetic\\synthetic_xbl_anomaly.jpg",
+  "width": 1125,
+  "height": 750
+ },
+ "reliability": {
+  "layout_reliable": true,
+  "reasons": []
+ },
+ "evaluation": {
+  "mode": "planogram",
+  "planogram": "B",
+  "shelf_id": "B"
+ },
+ "layout": {
+  "bands": [
+   [
+    35,
+    180
+   ],
+   [
+    202,
+    343
+   ],
+   [
+    368,
+    513
+   ],
+   [
+    535,
+    676
+   ]
+  ],
+  "pitch": 123.0,
+  "span": [
+   48,
+   1089
+  ],
+  "n_per_band": 8,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 3.5
+ },
+ "summary": {
+  "detected_slots": 32,
+  "judgments": {
+   "正确": 28,
+   "错放": 2,
+   "未检出": 2
+  },
+  "mean_confidence": 0.927,
+  "position_evaluated": true,
+  "incorrect_slots": [
+   {
+    "slot": "L1-02",
+    "expected": "xiangbala_egg",
+    "predicted": "lays_original",
+    "score": 0.9991,
+    "judgment": "错放"
+   },
+   {
+    "slot": "L1-07",
+    "expected": "xiangbala_egg",
+    "predicted": null,
+    "score": 0.0008,
+    "judgment": "未检出"
+   },
+   {
+    "slot": "L2-05",
+    "expected": "lays_cucumber",
+    "predicted": "xiangbala_egg",
+    "score": 0.9996,
+    "judgment": "错放"
+   },
+   {
+    "slot": "L4-01",
+    "expected": "xiangbala_egg",
+    "predicted": null,
+    "score": 0.0016,
+    "judgment": "未检出"
+   }
+  ],
+  "layers": [
+   {
+    "band": 1,
+    "top": 35,
+    "bottom": 180,
+    "detected": 8,
+    "expected": [
+     "xiangbala_egg"
+    ],
+    "predictions": {
+     "xiangbala_egg": 6,
+     "lays_original": 1,
+     "未检出": 1
+    }
+   },
+   {
+    "band": 2,
+    "top": 202,
+    "bottom": 343,
+    "detected": 8,
+    "expected": [
+     "lays_cucumber",
+     "lays_original"
+    ],
+    "predictions": {
+     "lays_original": 4,
+     "xiangbala_egg": 1,
+     "lays_cucumber": 3
+    }
+   },
+   {
+    "band": 3,
+    "top": 368,
+    "bottom": 513,
+    "detected": 8,
+    "expected": [
+     "oreo_original"
+    ],
+    "predictions": {
+     "oreo_original": 8
+    }
+   },
+   {
+    "band": 4,
+    "top": 535,
+    "bottom": 676,
+    "detected": 8,
+    "expected": [
+     "lays_cucumber",
+     "xiangbala_egg"
+    ],
+    "predictions": {
+     "未检出": 1,
+     "xiangbala_egg": 3,
+     "lays_cucumber": 4
+    }
+   }
+  ],
+  "min_confidence": 0.55,
+  "review_threshold": 0.85,
+  "low_confidence_slots": []
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 140,
+   "box": [
+    82,
+    44,
+    102,
+    116
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9996,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-02",
+   "band": 1,
+   "col": 2,
+   "cx": 263,
+   "box": [
+    220,
+    44,
+    86,
+    127
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9991,
+   "expected": "xiangbala_egg",
+   "judgment": "错放"
+  },
+  {
+   "slot": "L1-03",
+   "band": 1,
+   "col": 3,
+   "cx": 386,
+   "box": [
+    326,
+    44,
+    120,
+    137
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9981,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-04",
+   "band": 1,
+   "col": 4,
+   "cx": 509,
+   "box": [
+    441,
+    44,
+    120,
+    137
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9988,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-05",
+   "band": 1,
+   "col": 5,
+   "cx": 632,
+   "box": [
+    576,
+    44,
+    112,
+    127
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9989,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-06",
+   "band": 1,
+   "col": 6,
+   "cx": 755,
+   "box": [
+    699,
+    44,
+    112,
+    127
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9995,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-07",
+   "band": 1,
+   "col": 7,
+   "cx": 878,
+   "box": [
+    783,
+    95,
+    166,
+    81
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0008,
+   "expected": "xiangbala_egg",
+   "judgment": "未检出"
+  },
+  {
+   "slot": "L1-08",
+   "band": 1,
+   "col": 8,
+   "cx": 1001,
+   "box": [
+    949,
+    44,
+    120,
+    137
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.999,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-01",
+   "band": 2,
+   "col": 1,
+   "cx": 134,
+   "box": [
+    101,
+    210,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9995,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-02",
+   "band": 2,
+   "col": 2,
+   "cx": 257,
+   "box": [
+    218,
+    210,
+    90,
+    133
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.999,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-03",
+   "band": 2,
+   "col": 3,
+   "cx": 380,
+   "box": [
+    347,
+    205,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9993,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-04",
+   "band": 2,
+   "col": 4,
+   "cx": 503,
+   "box": [
+    452,
+    210,
+    90,
+    133
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9993,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-05",
+   "band": 2,
+   "col": 5,
+   "cx": 626,
+   "box": [
+    568,
+    210,
+    117,
+    133
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9996,
+   "expected": "lays_cucumber",
+   "judgment": "错放"
+  },
+  {
+   "slot": "L2-06",
+   "band": 2,
+   "col": 6,
+   "cx": 749,
+   "box": [
+    704,
+    210,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.983,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-07",
+   "band": 2,
+   "col": 7,
+   "cx": 872,
+   "box": [
+    827,
+    210,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9847,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-08",
+   "band": 2,
+   "col": 8,
+   "cx": 995,
+   "box": [
+    944,
+    210,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9706,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-01",
+   "band": 3,
+   "col": 1,
+   "cx": 134,
+   "box": [
+    67,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9509,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-02",
+   "band": 3,
+   "col": 2,
+   "cx": 257,
+   "box": [
+    198,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9741,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-03",
+   "band": 3,
+   "col": 3,
+   "cx": 380,
+   "box": [
+    321,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9815,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-04",
+   "band": 3,
+   "col": 4,
+   "cx": 503,
+   "box": [
+    444,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.968,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-05",
+   "band": 3,
+   "col": 5,
+   "cx": 626,
+   "box": [
+    567,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.98,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-06",
+   "band": 3,
+   "col": 6,
+   "cx": 749,
+   "box": [
+    690,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9822,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-07",
+   "band": 3,
+   "col": 7,
+   "cx": 872,
+   "box": [
+    813,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9711,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-08",
+   "band": 3,
+   "col": 8,
+   "cx": 995,
+   "box": [
+    944,
+    451,
+    118,
+    58
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.968,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-01",
+   "band": 4,
+   "col": 1,
+   "cx": 134,
+   "box": [
+    43,
+    575,
+    159,
+    78
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0016,
+   "expected": "xiangbala_egg",
+   "judgment": "未检出"
+  },
+  {
+   "slot": "L4-02",
+   "band": 4,
+   "col": 2,
+   "cx": 257,
+   "box": [
+    198,
+    543,
+    117,
+    133
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.999,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-03",
+   "band": 4,
+   "col": 3,
+   "cx": 380,
+   "box": [
+    326,
+    543,
+    109,
+    124
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9998,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-04",
+   "band": 4,
+   "col": 4,
+   "cx": 503,
+   "box": [
+    444,
+    543,
+    117,
+    133
+   ],
+   "predicted": "xiangbala_egg",
+   "predicted_name": "乡巴佬卤蛋",
+   "score": 0.9994,
+   "expected": "xiangbala_egg",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-05",
+   "band": 4,
+   "col": 5,
+   "cx": 626,
+   "box": [
+    581,
+    543,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9927,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-06",
+   "band": 4,
+   "col": 6,
+   "cx": 749,
+   "box": [
+    710,
+    543,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9923,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-07",
+   "band": 4,
+   "col": 7,
+   "cx": 872,
+   "box": [
+    827,
+    543,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9959,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-08",
+   "band": 4,
+   "col": 8,
+   "cx": 995,
+   "box": [
+    944,
+    543,
+    90,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9773,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  }
+ ],
+ "warnings": [],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\synthetic_xbl_anomaly_20261217-154213\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\synthetic_xbl_anomaly_20261217-154213\\result.json"
+ }
+}

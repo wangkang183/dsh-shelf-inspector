@@ -1,0 +1,3 @@
+- insert:
+    - id: shelf-inspector
+      name: '@local/shelf-inspector'

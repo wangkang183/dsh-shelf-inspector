@@ -1,0 +1,94 @@
+{
+  "project": "零食专卖店货架陈列识别 PoC",
+  "shelf_id": "A",
+  "skus": [
+    {
+      "id": "lays_original",
+      "name": "乐事薯片 美国经典原味 70g",
+      "short": "乐事原味",
+      "spec": "70g",
+      "category": "膨化薯片",
+      "color_hint": "亮黄色主包装",
+      "distinguishing": "亮黄色袋身；中上部红色圆形底+白色 Lay's 乐事 logo；下方为土豆片图案与白色文字；整体高饱和黄占绝对主导",
+      "ref_raw": "data/raw/sku_lays_original/000.png",
+      "ref_source": {
+        "query": "乐事 原味 薯片 70g 包装 正面",
+        "title": "乐事美国经典原味70g",
+        "image_url": "https://himall-storage-1259069382.cos.ap-nanjing.myqcloud.com/web/Storage/Shop/1730/Products/52030/1.png",
+        "page_url": "https://shandiancang.waimai.meituan.com/Product/Detail/52030",
+        "engine": "bing"
+      }
+    },
+    {
+      "id": "lays_cucumber",
+      "name": "乐事薯片 清爽黄瓜味 70g",
+      "short": "乐事黄瓜味",
+      "spec": "70g",
+      "category": "膨化薯片",
+      "color_hint": "浅绿色主包装",
+      "distinguishing": "浅绿色/草绿色袋身；中上部同样的红色圆形+白色 Lay's 乐事 logo；下方为黄瓜切片图案；绿色占主导，顶部偏浅绿",
+      "ref_raw": "data/raw/sku_lays_cucumber/015.png",
+      "ref_source": {
+        "query": "乐事 黄瓜味 薯片 70g 包装",
+        "title": "乐事清爽黄瓜味70g",
+        "image_url": "https://himall-storage-1259069382.cos.ap-nanjing.myqcloud.com/web/Storage/Shop/1730/Products/52033/1.png",
+        "page_url": "https://shandiancang.waimai.meituan.com/Product/Detail/52033",
+        "engine": "bing"
+      }
+    },
+    {
+      "id": "oreo_original",
+      "name": "奥利奥夹心饼干 经典原味 97g",
+      "short": "奥利奥原味",
+      "spec": "97g 盒装",
+      "category": "夹心饼干",
+      "color_hint": "深蓝色主包装 + 黑白饼干图案",
+      "distinguishing": "深蓝色盒身；白色斜体 奥利奥 + 白色 OREO 字样；黑色可可饼干+白色夹心图案占中部大块；蓝色为主，黑白为辅，整体呈横向长方体",
+      "ref_raw": "data/raw/sku_oreo_baidu/030.jpg",
+      "ref_source": {
+        "query": "奥利奥 原味 夹心饼干 97g",
+        "title": "奥利奥(oreo)奥利奥原味夹心饼干97g盒装休闲零食水果口味儿童 97g*",
+        "image_url": "http://t14.baidu.com/it/u=3415843769,3988684017&fm=224&app=112&f=JPEG?w=500&h=500",
+        "page_url": "http://item.m.jd.com/product/10229949981504.html",
+        "engine": "baidu"
+      }
+    },
+    {
+      "id": "xiangbala_egg",
+      "name": "乡巴佬卤蛋 金顶黑袋真空装（单枚）",
+      "short": "乡巴佬卤蛋",
+      "spec": "单枚真空袋装",
+      "category": "卤蛋 / 蛋制品",
+      "color_hint": "金色封边 + 黑色袋身 + 透明窗棕色卤蛋",
+      "distinguishing": "上部金色封边与黑色书法“乡巴佬”，下部哑光黑底加红色小字，中央透明窗露出整颗棕色卤蛋；黑/金为主、卤蛋棕为辅。注意：同名的“乡巴佬卤蛋”有多种包装和厂家，本 SKU 只锁定这一款金顶黑袋单枚装；其他包装（红黑香卤蛋、蓝黑袋、吉蛋哥等）视为非本 SKU。",
+      "ref_raw": "data/raw/xbl_shelf2/051.jpg",
+      "ref_source": {
+        "query": "乡巴佬卤蛋",
+        "title": "乡巴佬卤蛋",
+        "image_url": "https://img0.baidu.com/it/u=2610165434,2535335824&fm=253&fmt=auto&app=138&f=JPEG?w=380&h=380",
+        "page_url": "http://baike.baidu.com/item/%E4%B9%A1%E5%B7%B4%E4%BD%AC%E5%8D%A4%E8%9B%8B/1398652",
+        "engine": "baidu"
+      }
+    }
+  ],
+  "validation_images": {
+    "real_shelf_primary": {
+      "path": "data/raw/shelf_target/012.jpg",
+      "desc": "零食货架实拍：上两层乐事黄色原味袋装，最下层乐事绿色黄瓜味袋装（750×500，带压缩模糊）",
+      "title": "2024年9月,有博主在抖音发表视频作品称,乐事薯片中含有的tbhq,被人体",
+      "query": "乐事薯片 货架 陈列 实拍",
+      "image_url": "https://img1.baidu.com/it/u=451594314,3684234628&fm=253&fmt=auto&app=120&f=JPEG?w=750&h=500",
+      "page_url": "http://finance.sina.com.cn/jjxw/2025-03-28/doc-inerfcmh2964025.shtml",
+      "engine": "baidu"
+    },
+    "real_shelf_cookie": {
+      "path": "data/raw/shelf_target/042.jpg",
+      "desc": "饼干货架实拍：多口味奥利奥盒装（含原味、草莓、抹茶、薄脆等干扰项）800×1067",
+      "title": "这个超市也太卷了吧? 奥利奥居然才4.5,乐事薯片全部6.",
+      "query": "奥利奥 货架 陈列 超市 实拍",
+      "image_url": "https://img0.baidu.com/it/u=2744962827,1127208612&fm=253&fmt=auto&app=120&f=JPEG?w=800&h=1067",
+      "page_url": "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_3937138826880364630",
+      "engine": "baidu"
+    }
+  }
+}

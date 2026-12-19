@@ -1,0 +1,691 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\synthetic\\synthetic_anomaly.jpg",
+  "width": 1125,
+  "height": 750
+ },
+ "evaluation": {
+  "mode": "planogram",
+  "planogram": "A",
+  "shelf_id": "A"
+ },
+ "layout": {
+  "bands": [
+   [
+    35,
+    183
+   ],
+   [
+    202,
+    343
+   ],
+   [
+    368,
+    516
+   ],
+   [
+    535,
+    676
+   ]
+  ],
+  "pitch": 124.0,
+  "span": [
+   48,
+   1089
+  ],
+  "n_per_band": 8,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 2.36
+ },
+ "summary": {
+  "detected_slots": 32,
+  "judgments": {
+   "正确": 28,
+   "错放": 2,
+   "未检出": 2
+  },
+  "mean_confidence": 0.9251,
+  "position_evaluated": true,
+  "incorrect_slots": [
+   {
+    "slot": "L1-02",
+    "expected": "lays_original",
+    "predicted": "lays_cucumber",
+    "score": 0.9979,
+    "judgment": "错放"
+   },
+   {
+    "slot": "L1-06",
+    "expected": "lays_cucumber",
+    "predicted": "lays_original",
+    "score": 0.9962,
+    "judgment": "错放"
+   },
+   {
+    "slot": "L2-04",
+    "expected": "lays_original",
+    "predicted": null,
+    "score": 0.003,
+    "judgment": "未检出"
+   },
+   {
+    "slot": "L4-08",
+    "expected": "lays_cucumber",
+    "predicted": null,
+    "score": 0.0033,
+    "judgment": "未检出"
+   }
+  ],
+  "layers": [
+   {
+    "band": 1,
+    "top": 35,
+    "bottom": 183,
+    "detected": 8,
+    "expected": [
+     "lays_cucumber",
+     "lays_original"
+    ],
+    "predictions": {
+     "lays_original": 4,
+     "lays_cucumber": 4
+    }
+   },
+   {
+    "band": 2,
+    "top": 202,
+    "bottom": 343,
+    "detected": 8,
+    "expected": [
+     "lays_cucumber",
+     "lays_original"
+    ],
+    "predictions": {
+     "lays_original": 3,
+     "未检出": 1,
+     "lays_cucumber": 4
+    }
+   },
+   {
+    "band": 3,
+    "top": 368,
+    "bottom": 516,
+    "detected": 8,
+    "expected": [
+     "oreo_original"
+    ],
+    "predictions": {
+     "oreo_original": 8
+    }
+   },
+   {
+    "band": 4,
+    "top": 535,
+    "bottom": 676,
+    "detected": 8,
+    "expected": [
+     "lays_cucumber",
+     "lays_original"
+    ],
+    "predictions": {
+     "lays_original": 4,
+     "lays_cucumber": 3,
+     "未检出": 1
+    }
+   }
+  ],
+  "min_confidence": 0.55
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 141,
+   "box": [
+    94,
+    38,
+    95,
+    140
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9973,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-02",
+   "band": 1,
+   "col": 2,
+   "cx": 265,
+   "box": [
+    211,
+    44,
+    95,
+    140
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9979,
+   "expected": "lays_original",
+   "judgment": "错放"
+  },
+  {
+   "slot": "L1-03",
+   "band": 1,
+   "col": 3,
+   "cx": 389,
+   "box": [
+    343,
+    38,
+    80,
+    118
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9985,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-04",
+   "band": 1,
+   "col": 4,
+   "cx": 513,
+   "box": [
+    467,
+    38,
+    80,
+    118
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9985,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-05",
+   "band": 1,
+   "col": 5,
+   "cx": 637,
+   "box": [
+    590,
+    44,
+    95,
+    140
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9794,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-06",
+   "band": 1,
+   "col": 6,
+   "cx": 761,
+   "box": [
+    715,
+    38,
+    80,
+    118
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9962,
+   "expected": "lays_cucumber",
+   "judgment": "错放"
+  },
+  {
+   "slot": "L1-07",
+   "band": 1,
+   "col": 7,
+   "cx": 885,
+   "box": [
+    831,
+    44,
+    95,
+    140
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9502,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L1-08",
+   "band": 1,
+   "col": 8,
+   "cx": 1009,
+   "box": [
+    962,
+    44,
+    95,
+    140
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.997,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-01",
+   "band": 2,
+   "col": 1,
+   "cx": 129,
+   "box": [
+    96,
+    205,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9984,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-02",
+   "band": 2,
+   "col": 2,
+   "cx": 253,
+   "box": [
+    220,
+    205,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.998,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-03",
+   "band": 2,
+   "col": 3,
+   "cx": 377,
+   "box": [
+    344,
+    205,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9988,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-04",
+   "band": 2,
+   "col": 4,
+   "cx": 501,
+   "box": [
+    433,
+    261,
+    159,
+    78
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.003,
+   "expected": "lays_original",
+   "judgment": "未检出"
+  },
+  {
+   "slot": "L2-05",
+   "band": 2,
+   "col": 5,
+   "cx": 625,
+   "box": [
+    586,
+    210,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9853,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-06",
+   "band": 2,
+   "col": 6,
+   "cx": 749,
+   "box": [
+    710,
+    210,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9636,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-07",
+   "band": 2,
+   "col": 7,
+   "cx": 873,
+   "box": [
+    834,
+    210,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9725,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L2-08",
+   "band": 2,
+   "col": 8,
+   "cx": 997,
+   "box": [
+    945,
+    210,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.864,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-01",
+   "band": 3,
+   "col": 1,
+   "cx": 129,
+   "box": [
+    77,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9995,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-02",
+   "band": 3,
+   "col": 2,
+   "cx": 253,
+   "box": [
+    201,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9995,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-03",
+   "band": 3,
+   "col": 3,
+   "cx": 377,
+   "box": [
+    309,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9994,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-04",
+   "band": 3,
+   "col": 4,
+   "cx": 501,
+   "box": [
+    433,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9994,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-05",
+   "band": 3,
+   "col": 5,
+   "cx": 625,
+   "box": [
+    565,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9994,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-06",
+   "band": 3,
+   "col": 6,
+   "cx": 749,
+   "box": [
+    681,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9982,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-07",
+   "band": 3,
+   "col": 7,
+   "cx": 873,
+   "box": [
+    805,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9993,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L3-08",
+   "band": 3,
+   "col": 8,
+   "cx": 997,
+   "box": [
+    945,
+    453,
+    120,
+    59
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.9989,
+   "expected": "oreo_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-01",
+   "band": 4,
+   "col": 1,
+   "cx": 141,
+   "box": [
+    98,
+    538,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9975,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-02",
+   "band": 4,
+   "col": 2,
+   "cx": 265,
+   "box": [
+    222,
+    538,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.999,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-03",
+   "band": 4,
+   "col": 3,
+   "cx": 389,
+   "box": [
+    346,
+    538,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9984,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-04",
+   "band": 4,
+   "col": 4,
+   "cx": 513,
+   "box": [
+    470,
+    538,
+    76,
+    112
+   ],
+   "predicted": "lays_original",
+   "predicted_name": "乐事原味",
+   "score": 0.9991,
+   "expected": "lays_original",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-05",
+   "band": 4,
+   "col": 5,
+   "cx": 637,
+   "box": [
+    592,
+    543,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9339,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-06",
+   "band": 4,
+   "col": 6,
+   "cx": 761,
+   "box": [
+    716,
+    543,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.991,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-07",
+   "band": 4,
+   "col": 7,
+   "cx": 885,
+   "box": [
+    833,
+    543,
+    91,
+    133
+   ],
+   "predicted": "lays_cucumber",
+   "predicted_name": "乐事黄瓜味",
+   "score": 0.9889,
+   "expected": "lays_cucumber",
+   "judgment": "正确"
+  },
+  {
+   "slot": "L4-08",
+   "band": 4,
+   "col": 8,
+   "cx": 1009,
+   "box": [
+    950,
+    586,
+    137,
+    67
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.0033,
+   "expected": "lays_cucumber",
+   "judgment": "未检出"
+  }
+ ],
+ "warnings": [],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\synthetic_anomaly_20261217-152110\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\plugin_runs\\synthetic_anomaly_20261217-152110\\result.json"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "shelf_id": "A",
+ "name": "零食专卖店货架A",
+ "view": "front",
+ "rows": [
+  {
+   "row": "L1",
+   "label": "黄金视线层",
+   "slots": [
+    {
+     "slot": "L1-01",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L1-02",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L1-03",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L1-04",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L1-05",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L1-06",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L1-07",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L1-08",
+     "sku": "lays_cucumber"
+    }
+   ]
+  },
+  {
+   "row": "L2",
+   "label": "顺手层",
+   "slots": [
+    {
+     "slot": "L2-01",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L2-02",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L2-03",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L2-04",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L2-05",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L2-06",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L2-07",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L2-08",
+     "sku": "lays_cucumber"
+    }
+   ]
+  },
+  {
+   "row": "L3",
+   "label": "饼干层",
+   "slots": [
+    {
+     "slot": "L3-01",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-02",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-03",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-04",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-05",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-06",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-07",
+     "sku": "oreo_original"
+    },
+    {
+     "slot": "L3-08",
+     "sku": "oreo_original"
+    }
+   ]
+  },
+  {
+   "row": "L4",
+   "label": "底层",
+   "slots": [
+    {
+     "slot": "L4-01",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L4-02",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L4-03",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L4-04",
+     "sku": "lays_original"
+    },
+    {
+     "slot": "L4-05",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L4-06",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L4-07",
+     "sku": "lays_cucumber"
+    },
+    {
+     "slot": "L4-08",
+     "sku": "lays_cucumber"
+    }
+   ]
+  }
+ ],
+ "sku_order": [
+  "lays_original",
+  "lays_cucumber",
+  "oreo_original"
+ ],
+ "notes": "每个 slot 是一个 facing；相对位置示意，非真实尺寸。L3 为奥利奥原味整层。"
+}

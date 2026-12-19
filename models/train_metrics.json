@@ -1,0 +1,53 @@
+{
+ "train_size": 1680,
+ "val_size": 420,
+ "epochs": 80,
+ "val_accuracy": 0.9642857142857143,
+ "classes": [
+  "lays_original",
+  "lays_cucumber",
+  "oreo_original",
+  "xiangbala_egg",
+  "other"
+ ],
+ "confusion_matrix": [
+  [
+   84,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   83,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   84,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   84,
+   0
+  ],
+  [
+   5,
+   1,
+   4,
+   4,
+   70
+  ]
+ ],
+ "feature_dim": 119,
+ "note": "验证集为同一批参考图的合成增广变体，只说明合成域可分性，不代表真实货架准确率",
+ "seconds": 35.9
+}

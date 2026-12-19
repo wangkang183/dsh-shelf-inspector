@@ -1,0 +1,70 @@
+{
+  "note": "公开网页检索的困难条件货架图（仅内部 PoC 压力测试）。这些图没有目标 3 个 SKU 的人工标注，因此只做“自动识别 + 人工观察是否合理”的定性验证，不计算准确率。",
+  "images": [
+    {
+      "tag": "fisheye_060",
+      "family": "镜头畸变（鱼眼）",
+      "path": "data/raw/stress_distort/060.jpg",
+      "desc": "便利店鱼眼吸顶摄像头画面：圆形视场、桶形畸变严重、货架呈弧形；多名顾客；商品很小且非目标 SKU 为主。",
+      "source": {
+        "engine": "baidu",
+        "query": "便利店 鱼眼 货架 实拍",
+        "title": "济南欣荣王超:海康鱼眼效果",
+        "image_url": "https://img2.baidu.com/it/u=1963220956,3268215732&fm=253&fmt=auto&app=138&f=JPEG?w=684&h=513",
+        "page_url": "http://m.douyin.com/share/user/MS4wLjABAAAAR517Tj1PiUZbTjFQwcKYLKuDxlUblnuQXerOhzg2h2F7J4GdypVX06msmKmlxJ75"
+      }
+    },
+    {
+      "tag": "wide_far_086",
+      "family": "广角 + 远距离",
+      "path": "data/raw/stress_cctv/086.jpg",
+      "desc": "便利店长通道广角实拍：货架在画面深处透视收敛、远端商品只有几像素到十几像素宽；左侧以饮料为主、远端有零食；无明确目标 SKU。",
+      "source": {
+        "engine": "baidu",
+        "query": "便利店 货架 远距离 拍摄",
+        "title": "「辽宁泓仕教育咨询招聘」-boss直聘",
+        "image_url": "https://img0.baidu.com/it/u=2090836716,4201576949&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500",
+        "page_url": "http://www.zhipin.com/gongsi/0fd7a2e9765d971d03R52tq-ElM%7E.html"
+      }
+    },
+    {
+      "tag": "cctv_034",
+      "family": "监控 + 广角俯拍",
+      "path": "data/raw/stress_cctv/034.jpg",
+      "desc": "便利店监控俯拍截图（889×500）：收银台与侧边货架，货架斜向透视、商品小、有人物与收银台遮挡。",
+      "source": {
+        "engine": "baidu",
+        "query": "便利店 监控截图 货架",
+        "title": "事发便利店内监控视频截图.",
+        "image_url": "https://img2.baidu.com/it/u=1123970310,906282276&fm=253&fmt=auto&app=138&f=JPG?w=889&h=500",
+        "page_url": "http://www.sohu.com/a/279541550_114988?pvid=ded6b08ce37982f8"
+      }
+    },
+    {
+      "tag": "blur_bw_108",
+      "family": "监控 + 低清 / 模糊 / 黑白",
+      "path": "data/raw/stress_cctv/108.jpg",
+      "desc": "零食店夜间监控黑白截图（608×319）：整体模糊、低对比度、货架为散装零食，带时间戳/通道字幕。",
+      "source": {
+        "engine": "baidu",
+        "query": "小卖部 监控 货架 画面",
+        "title": "零食店遭遇盗窃监控记录全过程,警方加强巡逻促调查",
+        "image_url": "https://img0.baidu.com/it/u=1448712759,3684199405&fm=253&fmt=auto?w=608&h=319",
+        "page_url": "http://baijiahao.baidu.com/s?id=1844111208354333723&wfr=spider&for=pc"
+      }
+    },
+    {
+      "tag": "snack_cctv_105",
+      "family": "监控 + 俯拍（零食专卖店）",
+      "path": "data/raw/stress_cctv/105.jpg",
+      "desc": "零食专卖店监控画面（889×500）：多层彩色散装零食货架、人物与字幕水印、广角俯拍；商品多为非目标 SKU。",
+      "source": {
+        "engine": "baidu",
+        "query": "零食店 监控 画面",
+        "title": "监控拍摄:大姐,你来零食店零元购还挑肥拣瘦呐?",
+        "image_url": "https://img2.baidu.com/it/u=1378621729,1295255936&fm=253&fmt=auto&app=120&f=JPEG?w=889&h=500",
+        "page_url": "http://www.bilibili.com/video/BV1GbyDBrEw4"
+      }
+    }
+  ]
+}

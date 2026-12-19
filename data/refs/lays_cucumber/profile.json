@@ -1,0 +1,143 @@
+{
+ "id": "lays_cucumber",
+ "name": "乐事薯片 清爽黄瓜味 70g",
+ "spec": "70g",
+ "ref_raw": "data/raw/sku_lays_cucumber/015.png",
+ "crop_size_wh": [
+  432,
+  631
+ ],
+ "aspect_wh": 0.685,
+ "foreground_ratio_in_crop": 0.8846,
+ "family_pct": [
+  4.6,
+  4.7,
+  18.0,
+  35.0,
+  33.4,
+  0.2,
+  0.2,
+  0.0,
+  0.2,
+  3.7,
+  0.0
+ ],
+ "strip_family_pct": [
+  [
+   1.2,
+   11.1,
+   26.8,
+   28.5,
+   30.4,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   1.9,
+   0.0
+  ],
+  [
+   17.6,
+   4.1,
+   17.8,
+   25.7,
+   26.1,
+   0.0,
+   0.0,
+   0.0,
+   0.7,
+   8.0,
+   0.0
+  ],
+  [
+   0.0,
+   3.0,
+   20.2,
+   42.9,
+   30.1,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   3.7,
+   0.0
+  ],
+  [
+   0.0,
+   0.5,
+   7.0,
+   43.1,
+   46.8,
+   0.7,
+   0.8,
+   0.0,
+   0.0,
+   1.2,
+   0.0
+  ]
+ ],
+ "kmeans_colors": [
+  {
+   "hex": "#9AC35B",
+   "rgb": [
+    154,
+    195,
+    91
+   ],
+   "pct": 31.3
+  },
+  {
+   "hex": "#63A447",
+   "rgb": [
+    99,
+    164,
+    71
+   ],
+   "pct": 27.9
+  },
+  {
+   "hex": "#D5CF82",
+   "rgb": [
+    213,
+    207,
+    130
+   ],
+   "pct": 20.7
+  },
+  {
+   "hex": "#EFEAC2",
+   "rgb": [
+    239,
+    234,
+    194
+   ],
+   "pct": 9.9
+  },
+  {
+   "hex": "#F6D003",
+   "rgb": [
+    246,
+    208,
+    3
+   ],
+   "pct": 5.4
+  },
+  {
+   "hex": "#DC0713",
+   "rgb": [
+    220,
+    7,
+    19
+   ],
+   "pct": 4.8
+  }
+ ],
+ "feature_dim": 119,
+ "source": {
+  "query": "乐事 黄瓜味 薯片 70g 包装",
+  "title": "乐事清爽黄瓜味70g",
+  "image_url": "https://himall-storage-1259069382.cos.ap-nanjing.myqcloud.com/web/Storage/Shop/1730/Products/52033/1.png",
+  "page_url": "https://shandiancang.waimai.meituan.com/Product/Detail/52033",
+  "engine": "bing"
+ }
+}

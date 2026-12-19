@@ -1,0 +1,999 @@
+{
+ "generated": "2026-12-17T15:28:02",
+ "derived": [
+  {
+   "name": "clean_750",
+   "family": "baseline",
+   "param": "original",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\clean_750.png",
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.03,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     156
+    ],
+    [
+     183,
+     340
+    ],
+    [
+     370,
+     500
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 114.0,
+   "slots": 21,
+   "judgments": {
+    "正确": 21
+   },
+   "mean_conf": 0.9426,
+   "min_score": 0.6745,
+   "low_conf": 3,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 2,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 3,
+     "detected": 7,
+     "predictions": {
+      "lays_cucumber": 7
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\clean_750\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\clean_750\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "far_w500",
+   "family": "far",
+   "param": "width=500px",
+   "size_wh": [
+    500,
+    333
+   ],
+   "path": "data/stress/derived\\far_w500.jpg",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.62,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     106
+    ],
+    [
+     122,
+     226
+    ],
+    [
+     246,
+     333
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 76.0,
+   "slots": 21,
+   "judgments": {
+    "正确": 21
+   },
+   "mean_conf": 0.9367,
+   "min_score": 0.6075,
+   "low_conf": 4,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 2,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 3,
+     "detected": 7,
+     "predictions": {
+      "lays_cucumber": 7
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w500\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w500\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "far_w375",
+   "family": "far",
+   "param": "width=375px",
+   "size_wh": [
+    375,
+    250
+   ],
+   "path": "data/stress/derived\\far_w375.jpg",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.51,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     80
+    ],
+    [
+     91,
+     170
+    ],
+    [
+     185,
+     250
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 57.0,
+   "slots": 19,
+   "judgments": {
+    "正确": 19
+   },
+   "mean_conf": 0.9836,
+   "min_score": 0.8926,
+   "low_conf": 0,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 2,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w375\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w375\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "far_w250",
+   "family": "far",
+   "param": "width=250px",
+   "size_wh": [
+    250,
+    167
+   ],
+   "path": "data/stress/derived\\far_w250.jpg",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.04,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     52
+    ],
+    [
+     61,
+     114
+    ],
+    [
+     123,
+     167
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 38.0,
+   "slots": 20,
+   "judgments": {
+    "正确": 20
+   },
+   "mean_conf": 0.9858,
+   "min_score": 0.8883,
+   "low_conf": 0,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 2,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w250\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w250\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "far_w188",
+   "family": "far",
+   "param": "width=188px",
+   "size_wh": [
+    188,
+    125
+   ],
+   "path": "data/stress/derived\\far_w188.jpg",
+   "ok": true,
+   "rc": 0,
+   "seconds": 0.86,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     39
+    ],
+    [
+     39,
+     85
+    ],
+    [
+     92,
+     125
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 29.0,
+   "slots": 18,
+   "judgments": {
+    "正确": 18
+   },
+   "mean_conf": 0.9884,
+   "min_score": 0.9646,
+   "low_conf": 0,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 2,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w188\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\far_w188\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "far_w150",
+   "family": "far",
+   "param": "width=150px",
+   "size_wh": [
+    150,
+    100
+   ],
+   "path": "data/stress/derived\\far_w150.jpg",
+   "ok": false,
+   "rc": 2,
+   "seconds": 0.65,
+   "error": "expected 给了 3 层，但图片中自动检测到 2 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  },
+  {
+   "name": "blur_s1.5",
+   "family": "blur",
+   "param": "gaussian sigma=1.5px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\blur_s1.5.png",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.91,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     156
+    ],
+    [
+     183,
+     340
+    ],
+    [
+     369,
+     500
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 115.0,
+   "slots": 20,
+   "judgments": {
+    "正确": 20
+   },
+   "mean_conf": 0.9859,
+   "min_score": 0.897,
+   "low_conf": 0,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 2,
+     "detected": 7,
+     "predictions": {
+      "lays_original": 7
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\blur_s1.5\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\blur_s1.5\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "blur_s2.5",
+   "family": "blur",
+   "param": "gaussian sigma=2.5px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\blur_s2.5.png",
+   "ok": false,
+   "rc": 2,
+   "seconds": 2.44,
+   "error": "expected 给了 3 层，但图片中自动检测到 2 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  },
+  {
+   "name": "blur_s4.0",
+   "family": "blur",
+   "param": "gaussian sigma=4.0px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\blur_s4.0.png",
+   "ok": false,
+   "rc": 2,
+   "seconds": 1.71,
+   "error": "expected 给了 3 层，但图片中自动检测到 1 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  },
+  {
+   "name": "blur_s6.0",
+   "family": "blur",
+   "param": "gaussian sigma=6.0px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\blur_s6.0.png",
+   "ok": false,
+   "rc": 2,
+   "seconds": 1.72,
+   "error": "expected 给了 3 层，但图片中自动检测到 1 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  },
+  {
+   "name": "barrel_k0.15",
+   "family": "barrel",
+   "param": "radial k1=-0.15",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\barrel_k0.15.png",
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.15,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     155
+    ],
+    [
+     183,
+     345
+    ],
+    [
+     370,
+     500
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 124.0,
+   "slots": 18,
+   "judgments": {
+    "正确": 18
+   },
+   "mean_conf": 0.9765,
+   "min_score": 0.7344,
+   "low_conf": 1,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 2,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.15\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.15\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "barrel_k0.25",
+   "family": "barrel",
+   "param": "radial k1=-0.25",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\barrel_k0.25.png",
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.26,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     183
+    ],
+    [
+     183,
+     345
+    ],
+    [
+     345,
+     500
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 134.0,
+   "slots": 18,
+   "judgments": {
+    "正确": 16,
+    "未检出": 1,
+    "错放": 1
+   },
+   "mean_conf": 0.9202,
+   "min_score": 0.3811,
+   "low_conf": 2,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 2,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "未检出": 1,
+      "lays_cucumber": 4,
+      "lays_original": 1
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.25\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.25\\result.json",
+   "accuracy": 0.889
+  },
+  {
+   "name": "barrel_k0.35",
+   "family": "barrel",
+   "param": "radial k1=-0.35",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\barrel_k0.35.png",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.94,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     158
+    ],
+    [
+     158,
+     346
+    ],
+    [
+     346,
+     500
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 140.0,
+   "slots": 15,
+   "judgments": {
+    "正确": 13,
+    "未检出": 2
+   },
+   "mean_conf": 0.9024,
+   "min_score": 0.3938,
+   "low_conf": 0,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 5,
+     "predictions": {
+      "lays_original": 5
+     }
+    },
+    {
+     "band": 2,
+     "detected": 5,
+     "predictions": {
+      "lays_original": 5
+     }
+    },
+    {
+     "band": 3,
+     "detected": 5,
+     "predictions": {
+      "未检出": 2,
+      "lays_cucumber": 3
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.35\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\barrel_k0.35\\result.json",
+   "accuracy": 0.867
+  },
+  {
+   "name": "barrel_k0.45",
+   "family": "barrel",
+   "param": "radial k1=-0.45",
+   "size_wh": [
+    750,
+    500
+   ],
+   "path": "data/stress/derived\\barrel_k0.45.png",
+   "ok": false,
+   "rc": 2,
+   "seconds": 2.66,
+   "error": "expected 给了 3 层，但图片中自动检测到 1 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  },
+  {
+   "name": "combined_mid",
+   "family": "combined",
+   "param": "barrel k1=-0.25 + width 375px + sigma 1.7 + jpeg q60",
+   "size_wh": [
+    375,
+    250
+   ],
+   "path": "data/stress/derived\\combined_mid.jpg",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.06,
+   "layout_reliable": true,
+   "reliability_reasons": [],
+   "bands": [
+    [
+     0,
+     78
+    ],
+    [
+     78,
+     171
+    ],
+    [
+     185,
+     250
+    ]
+   ],
+   "n_bands": 3,
+   "pitch": 67.0,
+   "slots": 17,
+   "judgments": {
+    "正确": 17
+   },
+   "mean_conf": 0.9766,
+   "min_score": 0.8022,
+   "low_conf": 1,
+   "warnings": [],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 5,
+     "predictions": {
+      "lays_original": 5
+     }
+    },
+    {
+     "band": 2,
+     "detected": 6,
+     "predictions": {
+      "lays_original": 6
+     }
+    },
+    {
+     "band": 3,
+     "detected": 6,
+     "predictions": {
+      "lays_cucumber": 6
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\combined_mid\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\derived\\combined_mid\\result.json",
+   "accuracy": 1.0
+  },
+  {
+   "name": "combined_hard",
+   "family": "combined",
+   "param": "barrel k1=-0.35 + width 250px + sigma 1.6 + noise 4 + jpeg q45",
+   "size_wh": [
+    250,
+    167
+   ],
+   "path": "data/stress/derived\\combined_hard.jpg",
+   "ok": false,
+   "rc": 2,
+   "seconds": 0.74,
+   "error": "expected 给了 3 层，但图片中自动检测到 2 个层带。expected 必须按检测到的层从上到下逐一列出（每层一个 SKU）；同层多个 SKU 请改用 planogram。若检测到的层数本身不对（斜拍、遮挡或非货架图），建议换正面整齐的照片或人工复核。"
+  }
+ ],
+ "real": [
+  {
+   "tag": "fisheye_060",
+   "family": "镜头畸变（鱼眼）",
+   "desc": "便利店鱼眼吸顶摄像头画面：圆形视场、桶形畸变严重、货架呈弧形；多名顾客；商品很小且非目标 SKU 为主。",
+   "path": "data/raw/stress_distort/060.jpg",
+   "image_size": {
+    "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_distort\\060.jpg",
+    "width": 684,
+    "height": 513
+   },
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.76,
+   "layout_reliable": false,
+   "reliability_reasons": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架",
+    "排面节距估计异常（每层格数 < 2）"
+   ],
+   "bands": [
+    [
+     0,
+     513
+    ]
+   ],
+   "n_bands": 1,
+   "pitch": 553.0,
+   "slots": 1,
+   "judgments": {
+    "未评估": 1
+   },
+   "mean_conf": 0.0523,
+   "min_score": 0.0523,
+   "low_conf": 0,
+   "warnings": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+    "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+   ],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 1,
+     "predictions": {
+      "未检出": 1
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\fisheye_060\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\fisheye_060\\result.json"
+  },
+  {
+   "tag": "wide_far_086",
+   "family": "广角 + 远距离",
+   "desc": "便利店长通道广角实拍：货架在画面深处透视收敛、远端商品只有几像素到十几像素宽；左侧以饮料为主、远端有零食；无明确目标 SKU。",
+   "path": "data/raw/stress_cctv/086.jpg",
+   "image_size": {
+    "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\086.jpg",
+    "width": 667,
+    "height": 500
+   },
+   "ok": true,
+   "rc": 0,
+   "seconds": 3.27,
+   "layout_reliable": false,
+   "reliability_reasons": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+   ],
+   "bands": [
+    [
+     0,
+     500
+    ]
+   ],
+   "n_bands": 1,
+   "pitch": 370.0,
+   "slots": 2,
+   "judgments": {
+    "未评估": 2
+   },
+   "mean_conf": 0.0226,
+   "min_score": 0.0159,
+   "low_conf": 0,
+   "warnings": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+    "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+   ],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 2,
+     "predictions": {
+      "未检出": 2
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\wide_far_086\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\wide_far_086\\result.json"
+  },
+  {
+   "tag": "cctv_034",
+   "family": "监控 + 广角俯拍",
+   "desc": "便利店监控俯拍截图（889×500）：收银台与侧边货架，货架斜向透视、商品小、有人物与收银台遮挡。",
+   "path": "data/raw/stress_cctv/034.jpg",
+   "image_size": {
+    "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\034.jpg",
+    "width": 889,
+    "height": 500
+   },
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.98,
+   "layout_reliable": false,
+   "reliability_reasons": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+   ],
+   "bands": [
+    [
+     0,
+     500
+    ]
+   ],
+   "n_bands": 1,
+   "pitch": 386.0,
+   "slots": 2,
+   "judgments": {
+    "未评估": 2
+   },
+   "mean_conf": 0.4319,
+   "min_score": 0.1327,
+   "low_conf": 1,
+   "warnings": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+    "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+   ],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 2,
+     "predictions": {
+      "oreo_original": 1,
+      "未检出": 1
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\cctv_034\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\cctv_034\\result.json"
+  },
+  {
+   "tag": "blur_bw_108",
+   "family": "监控 + 低清 / 模糊 / 黑白",
+   "desc": "零食店夜间监控黑白截图（608×319）：整体模糊、低对比度、货架为散装零食，带时间戳/通道字幕。",
+   "path": "data/raw/stress_cctv/108.jpg",
+   "image_size": {
+    "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\108.jpg",
+    "width": 608,
+    "height": 319
+   },
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.63,
+   "layout_reliable": false,
+   "reliability_reasons": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+   ],
+   "bands": [
+    [
+     0,
+     319
+    ]
+   ],
+   "n_bands": 1,
+   "pitch": 176.0,
+   "slots": 3,
+   "judgments": {
+    "未评估": 3
+   },
+   "mean_conf": 0.0,
+   "min_score": 0.0,
+   "low_conf": 0,
+   "warnings": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+    "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+   ],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 3,
+     "predictions": {
+      "未检出": 3
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\blur_bw_108\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\blur_bw_108\\result.json"
+  },
+  {
+   "tag": "snack_cctv_105",
+   "family": "监控 + 俯拍（零食专卖店）",
+   "desc": "零食专卖店监控画面（889×500）：多层彩色散装零食货架、人物与字幕水印、广角俯拍；商品多为非目标 SKU。",
+   "path": "data/raw/stress_cctv/105.jpg",
+   "image_size": {
+    "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\105.jpg",
+    "width": 889,
+    "height": 500
+   },
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.99,
+   "layout_reliable": false,
+   "reliability_reasons": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+   ],
+   "bands": [
+    [
+     0,
+     500
+    ]
+   ],
+   "n_bands": 1,
+   "pitch": 387.0,
+   "slots": 2,
+   "judgments": {
+    "未评估": 2
+   },
+   "mean_conf": 0.0591,
+   "min_score": 0.0301,
+   "low_conf": 0,
+   "warnings": [
+    "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+    "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+   ],
+   "layers": [
+    {
+     "band": 1,
+     "detected": 2,
+     "predictions": {
+      "未检出": 2
+     }
+    }
+   ],
+   "annotated": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\snack_cctv_105\\annotated.jpg",
+   "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\snack_cctv_105\\result.json"
+  }
+ ],
+ "meta": {
+  "derived_source": "data/raw/shelf_target/012.jpg",
+  "derived_expected_per_layer": [
+   "lays_original",
+   "lays_original",
+   "lays_cucumber"
+  ],
+  "derived_note": "由真实乐事货架实拍 012.jpg 经受控变换生成，用于量化远距/模糊/镜头畸变对同一识别流水线的影响；ground truth 与干净图相同（3 层：原味、原味、黄瓜味）。",
+  "real_note": "公开网页检索的困难条件货架图（仅内部 PoC 压力测试）。这些图没有目标 3 个 SKU 的人工标注，因此只做“自动识别 + 人工观察是否合理”的定性验证，不计算准确率。"
+ }
+}

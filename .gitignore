@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Harness/REPL scratch files
+.ptc-repl-*.js
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local-only scratch recordings (final demo lives in outputs/)
+outputs/demo/
+
+# Local environment files (if any are added later)
+.env
+.env.*
+*.local.json

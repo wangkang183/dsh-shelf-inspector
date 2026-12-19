@@ -1,0 +1,251 @@
+{
+ "source": "data/raw/shelf_target/012.jpg",
+ "expected_per_layer": [
+  "lays_original",
+  "lays_original",
+  "lays_cucumber"
+ ],
+ "note": "由真实乐事货架实拍 012.jpg 经受控变换生成，用于量化远距/模糊/镜头畸变对同一识别流水线的影响；ground truth 与干净图相同（3 层：原味、原味、黄瓜味）。",
+ "variants": [
+  {
+   "name": "clean_750",
+   "path": "data/stress/derived\\clean_750.png",
+   "family": "baseline",
+   "param": "original",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "far_w500",
+   "path": "data/stress/derived\\far_w500.jpg",
+   "family": "far",
+   "param": "width=500px",
+   "size_wh": [
+    500,
+    333
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "far_w375",
+   "path": "data/stress/derived\\far_w375.jpg",
+   "family": "far",
+   "param": "width=375px",
+   "size_wh": [
+    375,
+    250
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "far_w250",
+   "path": "data/stress/derived\\far_w250.jpg",
+   "family": "far",
+   "param": "width=250px",
+   "size_wh": [
+    250,
+    167
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "far_w188",
+   "path": "data/stress/derived\\far_w188.jpg",
+   "family": "far",
+   "param": "width=188px",
+   "size_wh": [
+    188,
+    125
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "far_w150",
+   "path": "data/stress/derived\\far_w150.jpg",
+   "family": "far",
+   "param": "width=150px",
+   "size_wh": [
+    150,
+    100
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "blur_s1.5",
+   "path": "data/stress/derived\\blur_s1.5.png",
+   "family": "blur",
+   "param": "gaussian sigma=1.5px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "blur_s2.5",
+   "path": "data/stress/derived\\blur_s2.5.png",
+   "family": "blur",
+   "param": "gaussian sigma=2.5px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "blur_s4.0",
+   "path": "data/stress/derived\\blur_s4.0.png",
+   "family": "blur",
+   "param": "gaussian sigma=4.0px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "blur_s6.0",
+   "path": "data/stress/derived\\blur_s6.0.png",
+   "family": "blur",
+   "param": "gaussian sigma=6.0px (750x500)",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "barrel_k0.15",
+   "path": "data/stress/derived\\barrel_k0.15.png",
+   "family": "barrel",
+   "param": "radial k1=-0.15",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "barrel_k0.25",
+   "path": "data/stress/derived\\barrel_k0.25.png",
+   "family": "barrel",
+   "param": "radial k1=-0.25",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "barrel_k0.35",
+   "path": "data/stress/derived\\barrel_k0.35.png",
+   "family": "barrel",
+   "param": "radial k1=-0.35",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "barrel_k0.45",
+   "path": "data/stress/derived\\barrel_k0.45.png",
+   "family": "barrel",
+   "param": "radial k1=-0.45",
+   "size_wh": [
+    750,
+    500
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "combined_mid",
+   "path": "data/stress/derived\\combined_mid.jpg",
+   "family": "combined",
+   "param": "barrel k1=-0.25 + width 375px + sigma 1.7 + jpeg q60",
+   "size_wh": [
+    375,
+    250
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  },
+  {
+   "name": "combined_hard",
+   "path": "data/stress/derived\\combined_hard.jpg",
+   "family": "combined",
+   "param": "barrel k1=-0.35 + width 250px + sigma 1.6 + noise 4 + jpeg q45",
+   "size_wh": [
+    250,
+    167
+   ],
+   "expected": [
+    "lays_original",
+    "lays_original",
+    "lays_cucumber"
+   ]
+  }
+ ]
+}

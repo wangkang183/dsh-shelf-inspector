@@ -1,0 +1,112 @@
+{
+ "status": "ok",
+ "image": {
+  "path": "C:\\Users\\ling'jiang\\Desktop\\模型\\data\\raw\\stress_cctv\\034.jpg",
+  "width": 889,
+  "height": 500
+ },
+ "reliability": {
+  "layout_reliable": false,
+  "reasons": [
+   "层线检测只得到 1 个层带，可能是斜拍、遮挡、鱼眼畸变或非正面货架"
+  ]
+ },
+ "evaluation": {
+  "mode": "recognition_only",
+  "planogram": null,
+  "shelf_id": null
+ },
+ "layout": {
+  "bands": [
+   [
+    0,
+    500
+   ]
+  ],
+  "pitch": 386.0,
+  "span": [
+   9,
+   735
+  ],
+  "n_per_band": 2,
+  "nms": "pitch-grid (auto_detect v0.2)",
+  "seconds": 2.63
+ },
+ "summary": {
+  "detected_slots": 2,
+  "judgments": {
+   "未评估": 2
+  },
+  "mean_confidence": 0.4319,
+  "position_evaluated": false,
+  "incorrect_slots": [],
+  "layers": [
+   {
+    "band": 1,
+    "top": 0,
+    "bottom": 500,
+    "detected": 2,
+    "expected": null,
+    "predictions": {
+     "oreo_original": 1,
+     "未检出": 1
+    }
+   }
+  ],
+  "min_confidence": 0.55,
+  "review_threshold": 0.85,
+  "low_confidence_slots": [
+   {
+    "slot": "L1-01",
+    "expected": null,
+    "predicted": "oreo_original",
+    "score": 0.731,
+    "judgment": "未评估"
+   }
+  ]
+ },
+ "slots": [
+  {
+   "slot": "L1-01",
+   "band": 1,
+   "col": 1,
+   "cx": 279,
+   "box": [
+    46,
+    285,
+    409,
+    200
+   ],
+   "predicted": "oreo_original",
+   "predicted_name": "奥利奥原味",
+   "score": 0.731,
+   "expected": null,
+   "judgment": "未评估"
+  },
+  {
+   "slot": "L1-02",
+   "band": 1,
+   "col": 2,
+   "cx": 665,
+   "box": [
+    315,
+    205,
+    574,
+    280
+   ],
+   "predicted": null,
+   "predicted_name": "未检出/未知",
+   "score": 0.1327,
+   "expected": null,
+   "judgment": "未评估"
+  }
+ ],
+ "warnings": [
+  "层线检测只得到 1 个层带，可能是斜拍、遮挡或非正面货架；结果可能不可靠，建议人工复核或换正面照片。",
+  "未提供 planogram 或 expected：本次只做 SKU 识别，不判定位置正确性。"
+ ],
+ "artifacts": {
+  "annotated_image": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\cctv_034\\annotated.jpg",
+  "result_json": "C:\\Users\\ling'jiang\\Desktop\\模型\\outputs\\stress_runs\\real\\cctv_034\\result.json"
+ }
+}

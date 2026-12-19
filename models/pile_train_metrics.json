@@ -1,0 +1,54 @@
+{
+ "train_size": 2000,
+ "val_size": 500,
+ "epochs": 80,
+ "val_accuracy": 0.99,
+ "classes": [
+  "lays_original",
+  "lays_cucumber",
+  "oreo_original",
+  "xiangbala_egg",
+  "other"
+ ],
+ "confusion_matrix": [
+  [
+   100,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   100,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   100,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   99,
+   1
+  ],
+  [
+   1,
+   1,
+   2,
+   0,
+   96
+  ]
+ ],
+ "feature_dim": 119,
+ "n_per_class": 500,
+ "note": "验证集为参考抠图合成的多件堆叠变体；other 含空隔间、混放、换色难负样本。只说明合成域可分，不代表真实门店准确率。",
+ "seconds": 57.6
+}
