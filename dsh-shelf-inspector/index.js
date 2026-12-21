@@ -499,7 +499,7 @@ const SHELF_DEFAULT_4X4 = [
 function buildDefaultShelfStore(root) {
   const now = fmtLocal(new Date());
   const shelves = [{
-    id: 'shelf_4x4', name: '四排四层货架', layers: 4, columns: 4,
+    id: 'shelf_4x4', name: '四排四层货架（量贩零食店）', layers: 4, columns: 4,
     grid: SHELF_DEFAULT_4X4.map((row) => row.slice()), updated_at: now,
   }];
   try {

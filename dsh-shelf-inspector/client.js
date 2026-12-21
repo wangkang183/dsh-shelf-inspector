@@ -215,16 +215,16 @@ window.__ModuleLoader__.load({
 .si-antd .ad-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #8c8c8c; }
 .si-antd .ad-legend-item { display: inline-flex; align-items: center; gap: 5px; }
 .si-antd .ad-legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.si-antd .ad-shelf3d { position: relative; height: 540px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #2d415d 0%, #162238 55%, #0d1524 100%); perspective: 1500px; touch-action: none; cursor: grab; user-select: none; }
+.si-antd .ad-shelf3d { position: relative; height: 550px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 36%, #fffef7 0%, #fff3ce 52%, #ffe3a1 100%); border: 1px solid #f2ddb0; perspective: 1500px; touch-action: none; cursor: grab; user-select: none; }
 .si-antd .ad-shelf3d.is-dragging { cursor: grabbing; }
 .si-antd .ad-shelf3d-persp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1500px; }
 .si-antd .ad-shelf3d-scale { transform-style: preserve-3d; }
 .si-antd .ad-shelf3d-scene { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
 .si-antd .ad-cube { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.si-antd .ad-face { position: absolute; left: 0; top: 0; backface-visibility: visible; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+.si-antd .ad-face { position: absolute; left: 0; top: 0; backface-visibility: visible; overflow: hidden; border: 1px solid rgba(0,0,0,.05); }
 .si-antd .ad-face-label { font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; pointer-events: none; }
-.si-antd .ad-shelf3d-hint { position: absolute; top: 14px; left: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(15,23,42,.72); border: 1px solid rgba(255,255,255,.12); color: #dbeafe; font-size: 12px; pointer-events: none; }
-.si-antd .ad-shelf3d-badge { position: absolute; top: 14px; right: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(22,119,255,.22); border: 1px solid rgba(105,169,255,.5); color: #e6f4ff; font-size: 12px; pointer-events: none; }
+.si-antd .ad-shelf3d-hint { position: absolute; top: 14px; left: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid #ffe08a; color: #7c5a00; font-size: 12px; pointer-events: none; }
+.si-antd .ad-shelf3d-badge { position: absolute; top: 14px; right: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.92); border: 1px solid #ffd666; color: #ad6800; font-size: 12px; pointer-events: none; }
 .si-antd .ad-shelf3d-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; background: #fafafa; border: 1px solid #f0f0f0; border-radius: 8px; font-size: 12px; color: #8c8c8c; }
 .si-antd .ad-slider-group { display: flex; align-items: center; gap: 8px; }
 .si-antd .ad-slider-group input[type=range] { width: 130px; accent-color: #1677ff; }
@@ -638,10 +638,10 @@ window.__ModuleLoader__.load({
 
     function Cube(props) {
       const w = props.w, hgt = props.h, d = props.d, c = props.color;
-      const face = (fw, fh, tr, bg, label, color) => h('div', { className: 'ad-face', style: { width: fw + 'px', height: fh + 'px', background: bg, transform: tr } },
-        label ? h('span', { className: 'ad-face-label', style: { color: color || '#ffffff' } }, label) : null);
+      const face = (fw, fh, tr, bg, label, color, img) => h('div', { className: 'ad-face', style: Object.assign({ width: fw + 'px', height: fh + 'px', background: bg, transform: tr }, img ? { backgroundImage: 'url("' + img + '")', backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', backgroundColor: '#faf6ec' } : {}) },
+        !img && label ? h('span', { className: 'ad-face-label', style: { color: color || '#ffffff', fontSize: props.labelSize || '11px', fontWeight: props.fontWeight || 600 } }, label) : null);
       return h('div', { className: 'ad-cube', style: { transform: 'translate3d(' + props.cx + 'px,' + props.cy + 'px,' + props.cz + 'px)', pointerEvents: props.onHover ? 'auto' : 'none' }, onPointerEnter: props.onHover, onPointerLeave: props.onLeave },
-        face(w, hgt, 'translate(-50%,-50%) translateZ(' + (d / 2) + 'px)', c, props.label, props.textColor),
+        face(w, hgt, 'translate(-50%,-50%) translateZ(' + (d / 2) + 'px)', c, props.label, props.textColor, props.image),
         face(w, hgt, 'translate(-50%,-50%) rotateY(180deg) translateZ(' + (d / 2) + 'px)', shadeHex(c, 0.82)),
         face(d, hgt, 'translate(-50%,-50%) rotateY(90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.72)),
         face(d, hgt, 'translate(-50%,-50%) rotateY(-90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.80)),
@@ -651,7 +651,7 @@ window.__ModuleLoader__.load({
 
     function Shelf3D(props) {
       const layers = props.layers, columns = props.columns, grid = props.grid;
-      const [yaw, setYaw] = useState(-28); const [pitch, setPitch] = useState(18); const [zoom, setZoom] = useState(1);
+      const [yaw, setYaw] = useState(-28); const [pitch, setPitch] = useState(16); const [zoom, setZoom] = useState(1);
       const [drag, setDrag] = useState(null); const [hover, setHover] = useState('');
       useEffect(() => {
         if (!drag) return undefined;
@@ -666,44 +666,60 @@ window.__ModuleLoader__.load({
       }, [drag]);
       const CW = 98, CH = 86, D = 78; const W = columns * CW, H = layers * CH; const nodes = [];
       const add = (p) => { nodes.push(h(Cube, Object.assign({ key: 'cube' + nodes.length }, p))); };
-      // back panel + wooden frame
-      add({ cx: 0, cy: 0, cz: -D / 2 - 9, w: W + 26, h: H + 22, d: 5, color: '#d9d1c3' });
-      add({ cx: -(W / 2 + 10), cy: 0, cz: 0, w: 14, h: H + 26, d: D + 20, color: '#8b5e3b' });
-      add({ cx: W / 2 + 10, cy: 0, cz: 0, w: 14, h: H + 26, d: D + 20, color: '#8b5e3b' });
-      add({ cx: 0, cy: -(H / 2 + 11), cz: 0, w: W + 34, h: 12, d: D + 20, color: '#6f4a2c' });
-      add({ cx: 0, cy: H / 2 + 11, cz: 0, w: W + 34, h: 12, d: D + 20, color: '#6f4a2c' });
+      const YELLOW = '#FFD23F', YELLOW_DEEP = '#F5B800', CREAM = '#FBF8F0';
+      // 端架/中岛架同款：亮黄色钢架 + 米白层板 + 顶部黄色灯箱招牌
+      add({ cx: 0, cy: -(H / 2 + 36), cz: 0, w: W + 46, h: 32, d: 10, color: YELLOW, label: '量贩零食店 · 四排四层货架', labelSize: '18px', textColor: '#3f2d00' });
+      add({ cx: 0, cy: 0, cz: -D / 2 - 9, w: W + 26, h: H + 22, d: 5, color: CREAM });
+      add({ cx: -(W / 2 + 10), cy: 0, cz: 0, w: 15, h: H + 26, d: D + 20, color: YELLOW });
+      add({ cx: W / 2 + 10, cy: 0, cz: 0, w: 15, h: H + 26, d: D + 20, color: YELLOW });
+      add({ cx: 0, cy: -(H / 2 + 11), cz: 0, w: W + 36, h: 12, d: D + 20, color: YELLOW });
+      add({ cx: 0, cy: H / 2 + 14, cz: 0, w: W + 38, h: 18, d: D + 24, color: YELLOW_DEEP });
       for (let ri = 0; ri < layers; ri += 1) {
         const rowTop = -H / 2 + ri * CH; const yBottom = rowTop + CH; const row = grid[ri] || [];
-        add({ cx: 0, cy: yBottom, cz: 0, w: W + 14, h: 8, d: D + 12, color: '#b58b5a' });
+        // 层板（浅米白）+ 前沿黄色价签条
+        add({ cx: 0, cy: yBottom, cz: 0, w: W + 14, h: 8, d: D + 12, color: '#F3EFE4' });
+        add({ cx: 0, cy: yBottom + 1, cz: D / 2 + 4, w: W + 14, h: 13, d: 6, color: YELLOW });
         for (let ci = 0; ci < columns; ci += 1) {
           const cx = -W / 2 + ci * CW + CW / 2; const sku = row[ci]; const meta = sku ? SKU_BY_ID[sku] : null;
+          // 白色价签贴片（空白占位，不编造价格）
+          add({ cx, cy: yBottom + 1, cz: D / 2 + 7.6, w: 46, h: 9, d: 1.5, color: '#FFFFFF' });
           if (meta) {
-            const bw = CW - 32, bh = 21, bd = D - 26, stack = 3;
-            const baseY = yBottom - 5 - bh / 2;
-            for (let st = 0; st < stack; st += 1) {
-              const cy2 = baseY - st * (bh + 1);
-              add({ cx, cy: cy2, cz: 3, w: bw, h: bh, d: bd, color: meta.color, label: meta.short, textColor: meta.text,
-                onHover: () => setHover('L' + (ri + 1) + '-C' + (ci + 1) + ' · ' + meta.name), onLeave: () => setHover('') });
+            const img = API_BASE + '/feature-image?id=builtin_' + sku + '&kind=product';
+            const tip = 'L' + (ri + 1) + '-C' + (ci + 1) + ' · ' + meta.name + '（整堆同款多件）';
+            const onHover = () => setHover(tip); const onLeave = () => setHover('');
+            if (sku === 'oreo_original') {
+              // 奥利奥盒装：一格内横向叠放 3 盒，包装图贴在前脸
+              const bw = 56, bh = 21, bd = 22; const baseY = yBottom - 5 - bh / 2;
+              for (let st = 0; st < 3; st += 1) add({ cx, cy: baseY - st * (bh + 0.8), cz: 4, w: bw, h: bh, d: bd, color: meta.color, image: img, onHover, onLeave });
+            } else if (sku === 'xiangbala_egg') {
+              // 卤蛋小袋：前后两排立放（前排 3 袋 + 后排 2 袋 = 5 袋一堆）
+              const rows = [{ z: 9, xs: [-26, 0, 26], w: 25, h: 30 }, { z: -9, xs: [-13, 13], w: 24, h: 28 }];
+              rows.forEach((rr, k) => rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -3 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 8, color: meta.color, image: img, onHover, onLeave })));
+            } else {
+              // 乐事袋装：前后两排立放（前排 2 袋 + 后排 2 袋 = 4 袋一堆）
+              const rows = [{ z: 9, xs: [-20, 20], w: 35, h: 49 }, { z: -9, xs: [-18, 18], w: 33, h: 45 }];
+              rows.forEach((rr, k) => rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -2 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 9, color: meta.color, image: img, onHover, onLeave })));
             }
           }
         }
         for (let ci = 1; ci < columns; ci += 1) {
           const dx = -W / 2 + ci * CW;
-          add({ cx: dx, cy: rowTop + CH / 2, cz: 0, w: 4, h: CH - 6, d: D - 10, color: '#eee4d2' });
+          // 磨砂亚克力/PVC 分隔板（量贩零食店常见的 L 型挡板）
+          add({ cx: dx, cy: rowTop + CH / 2, cz: 0, w: 4, h: CH - 8, d: D - 12, color: '#E8EEF1' });
         }
       }
       const preset = (y, p, z) => { setYaw(y); setPitch(p); setZoom(z); };
       return h('div', null,
         h('div', { className: 'ad-shelf3d' + (drag ? ' is-dragging' : ''),
           onPointerDown: (e) => { if (e.button !== 0) return; setDrag({ x: e.clientX, y: e.clientY, yaw, pitch }); },
-          onDoubleClick: () => preset(-28, 18, 1) },
+          onDoubleClick: () => preset(-28, 16, 1) },
           h('div', { className: 'ad-shelf3d-persp' },
             h('div', { className: 'ad-shelf3d-scale', style: { transform: 'scale(' + zoom + ')' } },
               h('div', { className: 'ad-shelf3d-scene', style: { transform: 'rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)' } }, nodes))),
-          h('div', { className: 'ad-shelf3d-hint' }, hover || '拖拽旋转查看货架 · 双击复位'),
+          h('div', { className: 'ad-shelf3d-hint' }, hover || '拖拽旋转查看 · 双击复位 · 悬停包装看格口'),
           h('div', { className: 'ad-shelf3d-badge' }, layers + ' 层 × ' + columns + ' 排 · ' + (layers * columns) + ' 个格口')),
         h('div', { className: 'ad-shelf3d-controls' },
-          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(-28, 18, 1) }, '斜视'),
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(-28, 16, 1) }, '斜视'),
           h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 0, 1) }, '正面'),
           h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 42, 1) }, '俯视'),
           h('span', { className: 'ad-slider-group' }, '水平旋转', h('input', { type: 'range', min: -75, max: 75, step: 1, value: yaw, onChange: (e) => setYaw(Number(e.target.value)), 'aria-label': '水平旋转' }), h('span', { className: 'ad-slider-val' }, Math.round(yaw) + '°')),
@@ -814,7 +830,7 @@ window.__ModuleLoader__.load({
 
       return h('div', { className: 'ad-stack' },
         h(Alert, { type: 'info', message: '货架维护 · 二维编辑 / 三维查看',
-          description: '在二维网格中逐格维护「每层每排是什么 SKU」，层数与排数可调（1–8），支持四排四层示例；保存前可切到三维查看立体效果，拖拽旋转、滑块调整视角与缩放。数据仅保存在本机 data/shelf_maintenance.json，不自动改动识别用 planogram。' }),
+          description: '按量贩零食店常见货架样式：亮黄色钢架、4 层敞口层板、磨砂分隔板、黄色价签条与整堆同款包装。在二维网格中逐格维护「每层每排是什么 SKU」，层数/排数可调（1–8）；保存前可切到三维查看立体效果，拖拽旋转、滑块调整视角与缩放。数据保存在本机 data/shelf_maintenance.json，不自动改动识别用 planogram。' }),
         h('div', { className: 'ad-card' },
           h('div', { className: 'ad-card-head' },
             h('div', null, h('div', { className: 'ad-card-title' }, '货架列表'), h('div', { className: 'ad-card-desc' }, '共 ' + shelves.length + ' 个货架 · 点击切换，可维护多个货架')),
@@ -841,7 +857,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ad-top-right' },
               h('span', { className: 'ad-tag is-green' }, h('span', { className: 'ad-dot', style: { background: '#52c41a' } }), '本地推理 · 图片不上传'),
               h('span', { className: 'ad-tag' }, '119 维颜色特征'),
-              h('span', { className: 'ad-tag is-blue' }, 'v0.5'))),
+              h('span', { className: 'ad-tag is-blue' }, 'v0.5.1'))),
           h('div', { className: 'ad-tabs-card' },
             h('div', { className: 'ad-tabs-nav', role: 'tablist', 'aria-label': '货架陈列识别功能' },
               h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'register', className: 'ad-tab' + (tab === 'register' ? ' is-active' : ''), onClick: () => setTab('register') },
