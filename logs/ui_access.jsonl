@@ -13,3 +13,9 @@
 {"ts":"2026-12-17T08:06:48.809Z","event":"check","run_id":"bins_anomaly_20261217-160648","image":"C:\\Users\\ling'jiang\\Desktop\\模型\\data\\synthetic\\bins_anomaly.jpg","judgments":{"错放":2,"正确":8,"未检出":2}}
 {"ts":"2026-12-17T08:16:28.197Z","event":"validate","predicted":"xiangbala_egg","confidence":100}
 {"ts":"2026-12-17T08:18:56.009Z","event":"validate","predicted":"xiangbala_egg","confidence":100}
+{"ts":"2026-12-21T01:38:15.052Z","event":"shelf_save","id":"shelf_4x4","layers":4,"columns":4}
+{"ts":"2026-12-21T01:38:15.054Z","event":"shelf_save","id":"shelf_mxwlvonh_x18","layers":2,"columns":3}
+{"ts":"2026-12-21T01:40:23.139Z","event":"shelf_save","id":"shelf_4x4","layers":4,"columns":4}
+{"ts":"2026-12-21T01:40:23.141Z","event":"shelf_save","id":"shelf_mxwlyfhg_0rc","layers":2,"columns":3}
+{"ts":"2026-12-21T01:40:24.718Z","event":"validate","predicted":"oreo_original","confidence":99.77}
+{"ts":"2026-12-21T01:40:25.095Z","event":"validate","predicted":"xiangbala_egg","confidence":100}

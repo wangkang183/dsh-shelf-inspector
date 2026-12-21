@@ -14,10 +14,17 @@ window.__ModuleLoader__.load({
     const PANEL_ID = 'shelf-inspector';
     const API_BASE = '/shelf-inspector/api';
     const SKU_OPTIONS = [
-      { id: 'lays_original', name: '乐事原味' },
-      { id: 'lays_cucumber', name: '乐事黄瓜味' },
-      { id: 'oreo_original', name: '奥利奥原味' },
-      { id: 'xiangbala_egg', name: '乡巴佬卤蛋' },
+      { id: 'lays_original', name: '乐事原味', short: '原味', color: '#E6B800', text: '#3b2c00' },
+      { id: 'lays_cucumber', name: '乐事黄瓜味', short: '黄瓜', color: '#5FA644', text: '#ffffff' },
+      { id: 'oreo_original', name: '奥利奥原味', short: '奥利奥', color: '#2254A8', text: '#ffffff' },
+      { id: 'xiangbala_egg', name: '乡巴佬卤蛋', short: '卤蛋', color: '#A97B42', text: '#ffffff' },
+    ];
+    const SKU_BY_ID = {}; SKU_OPTIONS.forEach(function (s) { SKU_BY_ID[s.id] = s; });
+    const SHELF_EXAMPLE_4X4 = [
+      ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'],
+      ['xiangbala_egg', 'lays_original', 'lays_cucumber', 'oreo_original'],
+      ['lays_cucumber', 'oreo_original', 'xiangbala_egg', 'lays_original'],
+      ['oreo_original', 'xiangbala_egg', 'lays_original', 'lays_cucumber'],
     ];
 
     const CSS = `
@@ -172,7 +179,64 @@ window.__ModuleLoader__.load({
 .si-antd .ad-pending-desc { font-size: 13px; color: #8c8c8c; max-width: 360px; line-height: 1.65; }
 .si-antd .ad-pending-steps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 .si-antd .ad-pending-step { font-size: 12px; color: #8c8c8c; border: 1px solid #f0f0f0; background: #fafafa; border-radius: 6px; padding: 4px 9px; }
+.si-antd .ad-shelf-list { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.si-antd .ad-shelf-item { border: 1px solid #d9d9d9; background: #fff; border-radius: 8px; padding: 10px 14px; cursor: pointer; text-align: left; min-width: 220px; transition: all .2s; font: inherit; }
+.si-antd .ad-shelf-item:hover { border-color: #4096ff; }
+.si-antd .ad-shelf-item.is-active { border-color: #1677ff; background: #f0f7ff; box-shadow: 0 0 0 1px #1677ff inset; }
+.si-antd .ad-shelf-item-name { font-size: 14px; font-weight: 500; color: rgba(0,0,0,.88); margin-bottom: 2px; }
+.si-antd .ad-shelf-item-meta { font-size: 12px; color: #8c8c8c; }
+.si-antd .ad-editor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.si-antd .ad-editor-name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.si-antd .ad-editor-name .ad-input { width: 300px; max-width: 64vw; font-weight: 500; }
+.si-antd .ad-dim-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #fafafa; border: 1px solid #f0f0f0; border-radius: 8px; }
+.si-antd .ad-dim { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(0,0,0,.65); }
+.si-antd .ad-dim .ad-select { width: 76px; height: 32px; padding: 3px 8px; }
+.si-antd .ad-dim-sum { font-size: 13px; color: #1677ff; background: #e6f4ff; border: 1px solid #91caff; border-radius: 6px; padding: 3px 9px; }
+.si-antd .ad-seg { display: inline-flex; background: #f5f5f5; border-radius: 8px; padding: 3px; gap: 2px; border: 1px solid #f0f0f0; }
+.si-antd .ad-seg-btn { border: 0; background: transparent; border-radius: 6px; padding: 6px 15px; font: inherit; font-size: 13px; color: rgba(0,0,0,.65); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
+.si-antd .ad-seg-btn:hover { color: #1677ff; }
+.si-antd .ad-seg-btn.is-active { background: #fff; color: #1677ff; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 1px 6px -1px rgba(0,0,0,.04); }
+.si-antd .ad-editor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.si-antd .ad-grid2d-wrap { overflow-x: auto; border: 1px dashed #e8e8e8; border-radius: 10px; padding: 14px; background: #fafafa; }
+.si-antd .ad-grid2d { display: grid; gap: 8px; min-width: max-content; }
+.si-antd .ad-grid2d-corner { font-size: 12px; color: #8c8c8c; display: flex; align-items: center; justify-content: center; background: #f0f0f0; border-radius: 6px; min-height: 46px; }
+.si-antd .ad-grid2d-colhead { text-align: center; font-size: 13px; font-weight: 500; color: rgba(0,0,0,.88); background: #f0f0f0; border-radius: 6px; padding: 5px 6px; line-height: 1.35; }
+.si-antd .ad-grid2d-colhead span { display: block; font-size: 11px; font-weight: 400; color: #8c8c8c; }
+.si-antd .ad-grid2d-rowlabel { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f0f0f0; border-radius: 6px; line-height: 1.35; color: rgba(0,0,0,.88); font-size: 13px; }
+.si-antd .ad-grid2d-rowlabel span { font-size: 11px; color: #8c8c8c; }
+.si-antd .ad-grid2d-cell { background: #fff; border: 1px solid #f0f0f0; border-top: 3px solid #d9d9d9; border-radius: 8px; padding: 8px 9px; min-width: 118px; transition: box-shadow .2s, border-color .2s; }
+.si-antd .ad-grid2d-cell:hover { box-shadow: 0 2px 8px rgba(0,0,0,.06); border-color: #d9d9d9; }
+.si-antd .ad-grid2d-cell.is-empty { background: #fafafa; }
+.si-antd .ad-grid2d-cellhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.si-antd .ad-grid2d-id { font-size: 12px; color: #8c8c8c; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.si-antd .ad-grid2d-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.06); }
+.si-antd .ad-grid2d-empty { font-size: 11px; color: #bfbfbf; }
+.si-antd .ad-grid2d-select { height: 32px; padding: 2px 6px; font-size: 13px; }
+.si-antd .ad-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #8c8c8c; }
+.si-antd .ad-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.si-antd .ad-legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.si-antd .ad-shelf3d { position: relative; height: 540px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #2d415d 0%, #162238 55%, #0d1524 100%); perspective: 1500px; touch-action: none; cursor: grab; user-select: none; }
+.si-antd .ad-shelf3d.is-dragging { cursor: grabbing; }
+.si-antd .ad-shelf3d-persp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1500px; }
+.si-antd .ad-shelf3d-scale { transform-style: preserve-3d; }
+.si-antd .ad-shelf3d-scene { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.si-antd .ad-cube { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.si-antd .ad-face { position: absolute; left: 0; top: 0; backface-visibility: visible; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+.si-antd .ad-face-label { font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; pointer-events: none; }
+.si-antd .ad-shelf3d-hint { position: absolute; top: 14px; left: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(15,23,42,.72); border: 1px solid rgba(255,255,255,.12); color: #dbeafe; font-size: 12px; pointer-events: none; }
+.si-antd .ad-shelf3d-badge { position: absolute; top: 14px; right: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(22,119,255,.22); border: 1px solid rgba(105,169,255,.5); color: #e6f4ff; font-size: 12px; pointer-events: none; }
+.si-antd .ad-shelf3d-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; background: #fafafa; border: 1px solid #f0f0f0; border-radius: 8px; font-size: 12px; color: #8c8c8c; }
+.si-antd .ad-slider-group { display: flex; align-items: center; gap: 8px; }
+.si-antd .ad-slider-group input[type=range] { width: 130px; accent-color: #1677ff; }
+.si-antd .ad-slider-val { width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: rgba(0,0,0,.65); }
 `;
+
+    function shadeHex(hex, f) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || ''));
+      if (!m) return hex;
+      const c = [1, 2, 3].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(m[i], 16) * f))));
+      return 'rgb(' + c.join(',') + ')';
+    }
 
     async function api(path, options) {
       let res;
@@ -552,6 +616,217 @@ window.__ModuleLoader__.load({
           body));
     }
 
+    function Shelf2D(props) {
+      const d = props.draft; const cols = d.columns; const cells = [];
+      cells.push(h('div', { key: 'corner', className: 'ad-grid2d-corner' }, '层 ＼ 排'));
+      for (let ci = 0; ci < cols; ci += 1) cells.push(h('div', { key: 'ch' + ci, className: 'ad-grid2d-colhead' }, 'C' + (ci + 1), h('span', null, '第 ' + (ci + 1) + ' 排')));
+      for (let ri = 0; ri < d.layers; ri += 1) {
+        cells.push(h('div', { key: 'rl' + ri, className: 'ad-grid2d-rowlabel' }, h('b', null, 'L' + (ri + 1)), h('span', null, '第 ' + (ri + 1) + ' 层')));
+        for (let ci = 0; ci < cols; ci += 1) {
+          const sku = d.grid[ri] && d.grid[ri][ci]; const meta = sku ? SKU_BY_ID[sku] : null;
+          cells.push(h('div', { key: 'c' + ri + '-' + ci, className: 'ad-grid2d-cell' + (meta ? '' : ' is-empty'), style: meta ? { borderTopColor: meta.color } : null },
+            h('div', { className: 'ad-grid2d-cellhead' },
+              h('span', { className: 'ad-grid2d-id' }, 'L' + (ri + 1) + '-C' + (ci + 1)),
+              meta ? h('span', { className: 'ad-grid2d-swatch', style: { background: meta.color } }) : h('span', { className: 'ad-grid2d-empty' }, '空格口')),
+            h('select', { className: 'ad-select ad-grid2d-select', value: sku || '', onChange: (e) => props.onCell(ri, ci, e.target.value || null), 'aria-label': '格口 L' + (ri + 1) + '-C' + (ci + 1) },
+              h('option', { value: '' }, '空格口'),
+              SKU_OPTIONS.map((o) => h('option', { key: o.id, value: o.id }, o.name)))));
+        }
+      }
+      return h('div', { className: 'ad-grid2d-wrap' }, h('div', { className: 'ad-grid2d', style: { gridTemplateColumns: '64px repeat(' + cols + ', minmax(118px, 1fr))' } }, cells));
+    }
+
+    function Cube(props) {
+      const w = props.w, hgt = props.h, d = props.d, c = props.color;
+      const face = (fw, fh, tr, bg, label, color) => h('div', { className: 'ad-face', style: { width: fw + 'px', height: fh + 'px', background: bg, transform: tr } },
+        label ? h('span', { className: 'ad-face-label', style: { color: color || '#ffffff' } }, label) : null);
+      return h('div', { className: 'ad-cube', style: { transform: 'translate3d(' + props.cx + 'px,' + props.cy + 'px,' + props.cz + 'px)', pointerEvents: props.onHover ? 'auto' : 'none' }, onPointerEnter: props.onHover, onPointerLeave: props.onLeave },
+        face(w, hgt, 'translate(-50%,-50%) translateZ(' + (d / 2) + 'px)', c, props.label, props.textColor),
+        face(w, hgt, 'translate(-50%,-50%) rotateY(180deg) translateZ(' + (d / 2) + 'px)', shadeHex(c, 0.82)),
+        face(d, hgt, 'translate(-50%,-50%) rotateY(90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.72)),
+        face(d, hgt, 'translate(-50%,-50%) rotateY(-90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.80)),
+        face(w, d, 'translate(-50%,-50%) rotateX(90deg) translateZ(' + (hgt / 2) + 'px)', shadeHex(c, 1.14)),
+        face(w, d, 'translate(-50%,-50%) rotateX(-90deg) translateZ(' + (hgt / 2) + 'px)', shadeHex(c, 0.62)));
+    }
+
+    function Shelf3D(props) {
+      const layers = props.layers, columns = props.columns, grid = props.grid;
+      const [yaw, setYaw] = useState(-28); const [pitch, setPitch] = useState(18); const [zoom, setZoom] = useState(1);
+      const [drag, setDrag] = useState(null); const [hover, setHover] = useState('');
+      useEffect(() => {
+        if (!drag) return undefined;
+        const move = (ev) => {
+          const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+          setYaw(Math.max(-78, Math.min(78, Math.round((drag.yaw + dx * 0.42) * 10) / 10)));
+          setPitch(Math.max(-28, Math.min(68, Math.round((drag.pitch + dy * 0.32) * 10) / 10)));
+        };
+        const up = () => setDrag(null);
+        window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+        return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+      }, [drag]);
+      const CW = 98, CH = 86, D = 78; const W = columns * CW, H = layers * CH; const nodes = [];
+      const add = (p) => { nodes.push(h(Cube, Object.assign({ key: 'cube' + nodes.length }, p))); };
+      // back panel + wooden frame
+      add({ cx: 0, cy: 0, cz: -D / 2 - 9, w: W + 26, h: H + 22, d: 5, color: '#d9d1c3' });
+      add({ cx: -(W / 2 + 10), cy: 0, cz: 0, w: 14, h: H + 26, d: D + 20, color: '#8b5e3b' });
+      add({ cx: W / 2 + 10, cy: 0, cz: 0, w: 14, h: H + 26, d: D + 20, color: '#8b5e3b' });
+      add({ cx: 0, cy: -(H / 2 + 11), cz: 0, w: W + 34, h: 12, d: D + 20, color: '#6f4a2c' });
+      add({ cx: 0, cy: H / 2 + 11, cz: 0, w: W + 34, h: 12, d: D + 20, color: '#6f4a2c' });
+      for (let ri = 0; ri < layers; ri += 1) {
+        const rowTop = -H / 2 + ri * CH; const yBottom = rowTop + CH; const row = grid[ri] || [];
+        add({ cx: 0, cy: yBottom, cz: 0, w: W + 14, h: 8, d: D + 12, color: '#b58b5a' });
+        for (let ci = 0; ci < columns; ci += 1) {
+          const cx = -W / 2 + ci * CW + CW / 2; const sku = row[ci]; const meta = sku ? SKU_BY_ID[sku] : null;
+          if (meta) {
+            const bw = CW - 32, bh = 21, bd = D - 26, stack = 3;
+            const baseY = yBottom - 5 - bh / 2;
+            for (let st = 0; st < stack; st += 1) {
+              const cy2 = baseY - st * (bh + 1);
+              add({ cx, cy: cy2, cz: 3, w: bw, h: bh, d: bd, color: meta.color, label: meta.short, textColor: meta.text,
+                onHover: () => setHover('L' + (ri + 1) + '-C' + (ci + 1) + ' · ' + meta.name), onLeave: () => setHover('') });
+            }
+          }
+        }
+        for (let ci = 1; ci < columns; ci += 1) {
+          const dx = -W / 2 + ci * CW;
+          add({ cx: dx, cy: rowTop + CH / 2, cz: 0, w: 4, h: CH - 6, d: D - 10, color: '#eee4d2' });
+        }
+      }
+      const preset = (y, p, z) => { setYaw(y); setPitch(p); setZoom(z); };
+      return h('div', null,
+        h('div', { className: 'ad-shelf3d' + (drag ? ' is-dragging' : ''),
+          onPointerDown: (e) => { if (e.button !== 0) return; setDrag({ x: e.clientX, y: e.clientY, yaw, pitch }); },
+          onDoubleClick: () => preset(-28, 18, 1) },
+          h('div', { className: 'ad-shelf3d-persp' },
+            h('div', { className: 'ad-shelf3d-scale', style: { transform: 'scale(' + zoom + ')' } },
+              h('div', { className: 'ad-shelf3d-scene', style: { transform: 'rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)' } }, nodes))),
+          h('div', { className: 'ad-shelf3d-hint' }, hover || '拖拽旋转查看货架 · 双击复位'),
+          h('div', { className: 'ad-shelf3d-badge' }, layers + ' 层 × ' + columns + ' 排 · ' + (layers * columns) + ' 个格口')),
+        h('div', { className: 'ad-shelf3d-controls' },
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(-28, 18, 1) }, '斜视'),
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 0, 1) }, '正面'),
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 42, 1) }, '俯视'),
+          h('span', { className: 'ad-slider-group' }, '水平旋转', h('input', { type: 'range', min: -75, max: 75, step: 1, value: yaw, onChange: (e) => setYaw(Number(e.target.value)), 'aria-label': '水平旋转' }), h('span', { className: 'ad-slider-val' }, Math.round(yaw) + '°')),
+          h('span', { className: 'ad-slider-group' }, '俯仰', h('input', { type: 'range', min: -25, max: 65, step: 1, value: pitch, onChange: (e) => setPitch(Number(e.target.value)), 'aria-label': '俯仰角' }), h('span', { className: 'ad-slider-val' }, Math.round(pitch) + '°')),
+          h('span', { className: 'ad-slider-group' }, '缩放', h('input', { type: 'range', min: 0.55, max: 1.3, step: 0.01, value: zoom, onChange: (e) => setZoom(Number(e.target.value)), 'aria-label': '缩放' }), h('span', { className: 'ad-slider-val' }, Math.round(zoom * 100) + '%'))));
+    }
+
+    function ShelfTab() {
+      const [shelves, setShelves] = useState([]);
+      const [activeId, setActiveId] = useState('');
+      const [draft, setDraft] = useState(null);
+      const [savedSnapshot, setSavedSnapshot] = useState('');
+      const [loading, setLoading] = useState(true);
+      const [saving, setSaving] = useState(false);
+      const [creating, setCreating] = useState(false);
+      const [error, setError] = useState('');
+      const [notice, setNotice] = useState('');
+      const [view, setView] = useState('2d');
+
+      const cloneShelf = (s) => ({ id: s.id, name: s.name, layers: s.layers, columns: s.columns, grid: (s.grid || []).map((r) => r.slice()), updated_at: s.updated_at || '' });
+      const snapOf = (s) => JSON.stringify({ name: s.name, layers: s.layers, columns: s.columns, grid: s.grid });
+      const applyLoaded = (list, wantedId) => {
+        const arr = list || [];
+        const cur = arr.find((x) => x.id === wantedId) || arr[0];
+        setShelves(arr);
+        if (cur) { setActiveId(cur.id); setDraft(cloneShelf(cur)); setSavedSnapshot(snapOf(cur)); } else { setActiveId(''); setDraft(null); setSavedSnapshot(''); }
+      };
+      const load = useCallback(async () => {
+        setLoading(true);
+        try { const d = await api('/shelves'); applyLoaded(d.shelves || [], d.activeId); setError(''); }
+        catch (e) { setError(String((e && e.message) || e)); }
+        finally { setLoading(false); }
+      }, []);
+      useEffect(() => { load(); }, [load]);
+      const saved = shelves.find((s) => s.id === activeId) || null;
+      const dirty = !!(draft && savedSnapshot && snapOf(draft) !== savedSnapshot);
+
+      const selectShelf = (s) => {
+        if (!s || s.id === activeId) return;
+        if (dirty && typeof window !== 'undefined' && window.confirm && !window.confirm('当前货架有未保存修改，切换后会丢失，继续吗？')) return;
+        setActiveId(s.id); setDraft(cloneShelf(s)); setSavedSnapshot(snapOf(s)); setError(''); setNotice('');
+      };
+      const changeDim = (key, val) => {
+        if (!draft) return;
+        const n = Math.max(1, Math.min(8, parseInt(val, 10) || 1));
+        const nl = key === 'layers' ? n : draft.layers; const nc = key === 'columns' ? n : draft.columns;
+        const ng = Array.from({ length: nl }, (_, r) => Array.from({ length: nc }, (_, c) => (r < draft.layers && c < draft.columns && draft.grid[r] && draft.grid[r][c]) ? draft.grid[r][c] : null));
+        setDraft(Object.assign({}, draft, { layers: nl, columns: nc, grid: ng })); setNotice(''); setError('');
+      };
+      const onCell = (ri, ci, val) => {
+        if (!draft) return;
+        const ng = draft.grid.map((row, r) => r === ri ? row.map((v, c) => c === ci ? val : v) : row.slice());
+        setDraft(Object.assign({}, draft, { grid: ng })); setNotice(''); setError('');
+      };
+      const applyExample = () => { setDraft(Object.assign({}, draft, { layers: 4, columns: 4, grid: SHELF_EXAMPLE_4X4.map((r) => r.slice()) })); setNotice('已套用四排四层示例布局，点击「保存货架」后生效。'); setError(''); };
+      const resetDraft = () => { if (!saved) return; setDraft(cloneShelf(saved)); setError(''); setNotice('已恢复到上次保存的版本。'); };
+      const saveShelf = async () => {
+        if (!draft || saving) return;
+        const nm = draft.name.trim(); if (!nm) { setError('请填写货架名称。'); return; }
+        setSaving(true); setError(''); setNotice('');
+        try {
+          const d = await api('/shelves', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: draft.id, name: nm, layers: draft.layers, columns: draft.columns, grid: draft.grid }) });
+          setShelves(d.shelves || []); const savedNow = (d.shelves || []).find((x) => x.id === d.shelf.id) || d.shelf;
+          setActiveId(savedNow.id); setDraft(cloneShelf(savedNow)); setSavedSnapshot(snapOf(savedNow));
+          setNotice('货架「' + savedNow.name + '」已保存（' + savedNow.layers + ' 层 × ' + savedNow.columns + ' 排，' + (savedNow.layers * savedNow.columns) + ' 个格口）。');
+        } catch (e) { setError(String((e && e.message) || e)); }
+        finally { setSaving(false); }
+      };
+      const newShelf = async () => {
+        if (creating) return;
+        if (dirty && typeof window !== 'undefined' && window.confirm && !window.confirm('当前货架有未保存修改，新建货架会先切换并丢失修改，继续吗？')) return;
+        setCreating(true); setError(''); setNotice('');
+        try {
+          const nm = '新货架 ' + (shelves.length + 1);
+          const d = await api('/shelves', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: nm, layers: 4, columns: 4, grid: Array.from({ length: 4 }, () => [null, null, null, null]) }) });
+          setShelves(d.shelves || []); const savedNow = (d.shelves || []).find((x) => x.id === d.shelf.id) || d.shelf;
+          setActiveId(savedNow.id); setDraft(cloneShelf(savedNow)); setSavedSnapshot(snapOf(savedNow)); setView('2d');
+          setNotice('已新建「' + savedNow.name + '」，请在二维网格中为每个格口选择 SKU，编辑后点击「保存货架」。');
+        } catch (e) { setError(String((e && e.message) || e)); }
+        finally { setCreating(false); }
+      };
+
+      let body = null;
+      if (loading) body = h('div', { className: 'ad-card' }, h('div', { className: 'ad-loading' }, h('span', { className: 'ad-spin' }), '正在加载货架数据…'));
+      else if (!draft) body = h('div', { className: 'ad-card' }, error ? h(Alert, { type: 'error', message: '货架数据加载失败', description: error }) : h(Empty, { title: '还没有货架', description: '点击「新建货架」开始维护。' }));
+      else body = h('div', { className: 'ad-card' },
+        h('div', { className: 'ad-editor-head' },
+          h('div', { className: 'ad-editor-name' }, h('span', { style: { fontSize: '13px', color: '#8c8c8c' } }, '货架名称'), h('input', { className: 'ad-input', value: draft.name, onChange: (e) => { setDraft(Object.assign({}, draft, { name: e.target.value })); setNotice(''); setError(''); }, maxLength: 40, placeholder: '例如：四排四层货架', 'aria-label': '货架名称' })),
+          h('div', { className: 'ad-editor-actions' },
+            h('div', { className: 'ad-seg', role: 'tablist', 'aria-label': '货架视图' },
+              h('button', { type: 'button', className: 'ad-seg-btn' + (view === '2d' ? ' is-active' : ''), onClick: () => setView('2d') }, '二维维护'),
+              h('button', { type: 'button', className: 'ad-seg-btn' + (view === '3d' ? ' is-active' : ''), onClick: () => setView('3d') }, '三维查看')),
+            h('button', { type: 'button', className: 'ad-btn', disabled: saving || !dirty, onClick: resetDraft }, '重置'),
+            h('button', { type: 'button', className: 'ad-btn is-primary', disabled: saving || !dirty, onClick: saveShelf }, saving ? '保存中…' : '保存货架'))),
+        h('div', { className: 'ad-dim-row' },
+          h('span', { className: 'ad-dim' }, '层数（行）', h('select', { className: 'ad-select ad-dim-select', value: draft.layers, onChange: (e) => changeDim('layers', e.target.value), 'aria-label': '层数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
+          h('span', { className: 'ad-dim' }, '排数（列）', h('select', { className: 'ad-select ad-dim-select', value: draft.columns, onChange: (e) => changeDim('columns', e.target.value), 'aria-label': '排数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
+          h('span', { className: 'ad-dim-sum' }, draft.layers + ' 层 × ' + draft.columns + ' 排 = ' + (draft.layers * draft.columns) + ' 个格口'),
+          h('button', { type: 'button', className: 'ad-btn is-text', onClick: applyExample }, '套用四排四层示例'),
+          dirty ? h('span', { className: 'ad-tag is-orange' }, '有未保存修改') : h('span', { className: 'ad-tag is-green' }, '已保存')),
+        notice ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'success', message: notice })) : null,
+        error ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'error', message: '操作未完成', description: error })) : null,
+        view === '2d'
+          ? h('div', null,
+            h(Shelf2D, { draft, onCell }),
+            h('div', { className: 'ad-legend' }, SKU_OPTIONS.map((o) => h('span', { key: o.id, className: 'ad-legend-item' }, h('i', { style: { background: o.color } }), o.name)), h('span', { className: 'ad-legend-item' }, h('i', { style: { background: '#d9d9d9' } }), '空格口'), h('span', { style: { marginLeft: 'auto' } }, '每个格口下拉选择该隔间堆放的 SKU')))
+          : h(Shelf3D, { layers: draft.layers, columns: draft.columns, grid: draft.grid }));
+
+      return h('div', { className: 'ad-stack' },
+        h(Alert, { type: 'info', message: '货架维护 · 二维编辑 / 三维查看',
+          description: '在二维网格中逐格维护「每层每排是什么 SKU」，层数与排数可调（1–8），支持四排四层示例；保存前可切到三维查看立体效果，拖拽旋转、滑块调整视角与缩放。数据仅保存在本机 data/shelf_maintenance.json，不自动改动识别用 planogram。' }),
+        h('div', { className: 'ad-card' },
+          h('div', { className: 'ad-card-head' },
+            h('div', null, h('div', { className: 'ad-card-title' }, '货架列表'), h('div', { className: 'ad-card-desc' }, '共 ' + shelves.length + ' 个货架 · 点击切换，可维护多个货架')),
+            h('button', { type: 'button', className: 'ad-btn is-primary', onClick: newShelf, disabled: creating || saving }, creating ? '正在新建…' : '+ 新建货架')),
+          loading ? h('div', { className: 'ad-loading' }, h('span', { className: 'ad-spin' }), '正在加载货架…')
+            : shelves.length ? h('div', { className: 'ad-shelf-list' }, shelves.map((s) => h('button', { key: s.id, type: 'button', className: 'ad-shelf-item' + (s.id === activeId ? ' is-active' : ''), onClick: () => selectShelf(s), 'aria-pressed': s.id === activeId },
+              h('div', { className: 'ad-shelf-item-name' }, s.name),
+              h('div', { className: 'ad-shelf-item-meta' }, s.layers + ' 层 × ' + s.columns + ' 排 · ' + (s.layers * s.columns) + ' 个格口 · ' + (s.updated_at || '—')))))
+              : h('div', { className: 'ad-form-tip' }, '还没有货架，点击右上角「+ 新建货架」开始维护。')),
+        !loading ? (error && !draft ? h('div', { className: 'ad-card' }, h(Alert, { type: 'error', message: '货架数据加载失败', description: error }), h('button', { type: 'button', className: 'ad-btn', onClick: load }, '重试')) : body) : null);
+    }
+
     function ShelfPage() {
       const [tab, setTab] = useState('register');
       return h('div', { className: 'si-antd' },
@@ -566,14 +841,16 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ad-top-right' },
               h('span', { className: 'ad-tag is-green' }, h('span', { className: 'ad-dot', style: { background: '#52c41a' } }), '本地推理 · 图片不上传'),
               h('span', { className: 'ad-tag' }, '119 维颜色特征'),
-              h('span', { className: 'ad-tag is-blue' }, 'v0.4'))),
+              h('span', { className: 'ad-tag is-blue' }, 'v0.5'))),
           h('div', { className: 'ad-tabs-card' },
             h('div', { className: 'ad-tabs-nav', role: 'tablist', 'aria-label': '货架陈列识别功能' },
               h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'register', className: 'ad-tab' + (tab === 'register' ? ' is-active' : ''), onClick: () => setTab('register') },
                 h(IconPictures, { size: 16 }), '特征录入'),
               h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'validate', className: 'ad-tab' + (tab === 'validate' ? ' is-active' : ''), onClick: () => setTab('validate') },
-                h(IconShield, { size: 16 }), '真实验证')),
-            h('div', { className: 'ad-tabs-body' }, tab === 'register' ? h(RegisterTab) : h(ValidateTab)))));
+                h(IconShield, { size: 16 }), '真实验证'),
+              h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'shelves', className: 'ad-tab' + (tab === 'shelves' ? ' is-active' : ''), onClick: () => setTab('shelves') },
+                h(ShelfIcon, { size: 16 }), '货架维护')),
+            h('div', { className: 'ad-tabs-body' }, tab === 'register' ? h(RegisterTab) : tab === 'validate' ? h(ValidateTab) : h(ShelfTab)))));
     }
 
     function attempt(label, fn) {

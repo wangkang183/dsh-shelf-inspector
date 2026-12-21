@@ -488,6 +488,73 @@ function featurePythonError(err) {
   return msg;
 }
 
+const SHELF_STORE_REL = 'data/shelf_maintenance.json';
+const SHELF_SKUS = ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'];
+const SHELF_DEFAULT_4X4 = [
+  ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'],
+  ['xiangbala_egg', 'lays_original', 'lays_cucumber', 'oreo_original'],
+  ['lays_cucumber', 'oreo_original', 'xiangbala_egg', 'lays_original'],
+  ['oreo_original', 'xiangbala_egg', 'lays_original', 'lays_cucumber'],
+];
+function buildDefaultShelfStore(root) {
+  const now = fmtLocal(new Date());
+  const shelves = [{
+    id: 'shelf_4x4', name: '四排四层货架', layers: 4, columns: 4,
+    grid: SHELF_DEFAULT_4X4.map((row) => row.slice()), updated_at: now,
+  }];
+  try {
+    const p = readJson(path.join(root, 'config', 'planogram_bins.json'));
+    if (p && Array.isArray(p.rows) && p.rows.length) {
+      const grid = p.rows.map((r) => (r.compartments || []).map((c) => SHELF_SKUS.includes(c.sku) ? c.sku : null));
+      if (grid.length && grid[0].length) {
+        shelves.push({
+          id: 'recognition_c', name: `货架 ${p.shelf_id || 'C'} · 识别场景（${grid.length} 层 × ${grid[0].length} 隔间）`,
+          layers: grid.length, columns: grid[0].length, grid, updated_at: now,
+        });
+      }
+    }
+  } catch { /* recognition planogram optional */ }
+  return { version: 1, activeId: 'shelf_4x4', updated_at: now, shelves };
+}
+function readShelfStore(root) {
+  try { return readJson(path.join(root, SHELF_STORE_REL)); } catch { return null; }
+}
+function ensureShelfStore(root) {
+  const p = path.join(root, SHELF_STORE_REL);
+  const cur = readShelfStore(root);
+  if (cur && Array.isArray(cur.shelves) && cur.shelves.length) return cur;
+  const store = buildDefaultShelfStore(root);
+  try { writeFileSync(p, JSON.stringify(store, null, 1), 'utf8'); } catch { /* read-only fallback */ }
+  return store;
+}
+function publicShelf(s) {
+  return { id: s.id, name: s.name, layers: s.layers, columns: s.columns, grid: s.grid, updated_at: s.updated_at || null };
+}
+function validateShelfBody(body) {
+  if (!body || typeof body !== 'object') throw new Error('请求体格式不正确');
+  const name = String(body.name || '').trim();
+  if (!name) throw new Error('请填写货架名称。');
+  if (name.length > 40) throw new Error('货架名称请控制在 40 个字符以内。');
+  const layers = Number(body.layers); const columns = Number(body.columns);
+  if (!Number.isInteger(layers) || layers < 1 || layers > 8) throw new Error('层数必须是 1–8 的整数。');
+  if (!Number.isInteger(columns) || columns < 1 || columns > 8) throw new Error('排数（列数）必须是 1–8 的整数。');
+  if (!Array.isArray(body.grid) || body.grid.length !== layers) throw new Error(`二维网格行数必须等于层数（当前要求 ${layers} 行）。`);
+  const grid = [];
+  for (let r = 0; r < layers; r += 1) {
+    const row = body.grid[r];
+    if (!Array.isArray(row) || row.length !== columns) throw new Error(`第 L${r + 1} 层的格口数必须等于排数（当前要求 ${columns} 列）。`);
+    const norm = [];
+    for (let c = 0; c < columns; c += 1) {
+      const v = row[c];
+      if (v === null || v === undefined || v === '' || v === 'empty') { norm.push(null); continue; }
+      if (!SHELF_SKUS.includes(v)) throw new Error(`L${r + 1}-C${c + 1} 的 SKU「${v}」未注册，只能选择 ${SHELF_SKUS.join(' / ')} 或空格口。`);
+      norm.push(v);
+    }
+    grid.push(norm);
+  }
+  return { name, layers, columns, grid };
+}
+
 function registerApi(ctx) {
   const server = typeof ctx.get === 'function' ? ctx.get('webServer') : undefined;
   if (!server || typeof server.register !== 'function') return;
@@ -603,6 +670,37 @@ function registerApi(ctx) {
       try { appendFileSync(path.join(root, 'logs', 'ui_access.jsonl'), JSON.stringify({ ts: new Date().toISOString(), event: 'validate', predicted: result.predicted, confidence: result.confidence }) + '\n'); } catch { /* diagnostics only */ }
       sendJson(res, 200, { ok: true, ...result });
     } catch (err) { sendJson(res, 400, { ok: false, error: featurePythonError(err) }); }
+  });
+
+  add('/shelves', async (req, res) => {
+    if (refuseUnadmitted(ctx, req, res)) return;
+    const root = projectRoot();
+    try {
+      if (req.method === 'GET') {
+        const store = ensureShelfStore(root);
+        return sendJson(res, 200, { ok: true, activeId: store.activeId || (store.shelves[0] && store.shelves[0].id) || '', shelves: (store.shelves || []).map(publicShelf), updated_at: store.updated_at || null });
+      }
+      if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: '仅支持 GET / POST' });
+      let body;
+      try { body = JSON.parse((await readBody(req, 1024 * 1024)) || '{}'); } catch { return sendJson(res, 400, { ok: false, error: '请求体不是合法的 JSON' }); }
+      const v = validateShelfBody(body);
+      const store = ensureShelfStore(root); const now = fmtLocal(new Date());
+      let shelf = null;
+      if (typeof body.id === 'string' && body.id.trim()) {
+        shelf = (store.shelves || []).find((s) => s.id === body.id.trim());
+        if (!shelf) return sendJson(res, 404, { ok: false, error: '要保存的货架不存在，可能已被删除或数据文件被重置。' });
+        shelf.name = v.name; shelf.layers = v.layers; shelf.columns = v.columns; shelf.grid = v.grid; shelf.updated_at = now;
+      } else {
+        const id = 'shelf_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        shelf = { id, name: v.name, layers: v.layers, columns: v.columns, grid: v.grid, updated_at: now };
+        store.shelves = [...(store.shelves || []), shelf];
+      }
+      store.activeId = shelf.id; store.version = 1; store.updated_at = now;
+      await mkdir(path.join(root, 'data'), { recursive: true });
+      writeFileSync(path.join(root, SHELF_STORE_REL), JSON.stringify(store, null, 1), 'utf8');
+      try { appendFileSync(path.join(root, 'logs', 'ui_access.jsonl'), JSON.stringify({ ts: new Date().toISOString(), event: 'shelf_save', id: shelf.id, layers: shelf.layers, columns: shelf.columns }) + '\n'); } catch { /* diagnostics only */ }
+      sendJson(res, 200, { ok: true, shelf: publicShelf(shelf), activeId: store.activeId, shelves: store.shelves.map(publicShelf), updated_at: store.updated_at });
+    } catch (err) { sendJson(res, 400, { ok: false, error: String((err && err.message) || err) }); }
   });
 
   add('/image', async (req, res) => {

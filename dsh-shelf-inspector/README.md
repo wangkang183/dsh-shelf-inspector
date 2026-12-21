@@ -10,7 +10,8 @@
 - 视觉为 Ant Design 风格：白色卡片、`#1677ff` 主色、蓝色下划线 Tabs、表单/上传/按钮/Alert/Progress/Table 样式；顶部展示版本 v0.4。
 - **Tab 1 · 特征录入**：填写商品名称，上传「单个商品特征图」与「单个格口特征图」（点击或拖拽，JPG/PNG/WebP ≤ 8 MB），点击「生成商品特征」。后端为两张图各提取主色构成与 119 维颜色特征，计算商品/格口一致度，写入 `data/feature_entries/entries.json` 并把图片保存到 `data/feature_entries/`。下方「商品特征信息列表」以 Ant Design 表格承载：商品名称（内置/手动录入标签）、商品特征图、格口特征图、商品特征信息（主导色 + 颜色占比标签 + 119 维 + 尺寸）、格口特征信息、一致度进度条、录入时间。内置 4 个 SKU 的特征记录（参考抠图 + 货架 C 单隔间堆头图）；手动录入自动排在最前并高亮。
 - **Tab 2 · 真实验证**：上传一张验证图片（建议为单个格口/堆头区域），可选期望商品；点击「开始验证」后调用隔间堆头分类器，显示最高置信度预测、置信度大号数字与进度条、期望一致/不一致判定、全部 5 个类别的概率条、特征库相似度参考（与已录入特征列表比较）；置信度 < 85% 或预测为 other 时给出复核提醒。
-- 页面 API：`GET /shelf-inspector/api/features`（列表）、`POST /shelf-inspector/api/features`（JSON dataURL 提交两张图 + 名称）、`GET /shelf-inspector/api/feature-image?id=&kind=product|slot`、`POST /shelf-inspector/api/validate`（JSON dataURL 图片 → 预测 + 置信度 + 概率 + 相似度）；均走 DSH connection.requestRejection 校验。验证记录写 `logs/feature_validations.jsonl` 与 `outputs/feature_validations/`。旧的 `/status`、`/check`、`/image` 与 `shelf_check` 仍保留给对话工具/整架分格检查。
+- **Tab 3 · 货架维护（v0.5）**：顶部「货架列表」可切换/新建多个货架，默认内置「四排四层货架」（4 层 × 4 排 = 16 个格口）和「货架 C · 识别场景」（4 层 × 3 隔间）。编辑器支持修改货架名称、层数（行）与排数（列）1–8 可调（改维度时保留已有格口，新增格补为空）、「套用四排四层示例」、重置与保存（显示未保存标记）。**二维维护**：`L1..Ln` × `C1..Cm` 网格，每个格口卡片带 ID 与色条，通过下拉选择 SKU（乐事原味 / 乐事黄瓜味 / 奥利奥原味 / 乡巴佬卤蛋 / 空格口）。**三维查看**：CSS 3D 货架（木框、层板、竖向分隔板、每格 3 件同款堆叠盒子与短名标签），支持鼠标拖拽旋转、双击复位、「斜视 / 正面 / 俯视」预设，以及水平旋转、俯仰、缩放滑块；悬停盒子显示格口 ID 与 SKU。数据保存在 `data/shelf_maintenance.json`（GET/POST `/shelf-inspector/api/shelves`），**不会自动改动识别用 config/planogram_bins.json**。界面截图见 [outputs/shelf_maintenance_2d.png](../outputs/shelf_maintenance_2d.png) 与 [outputs/shelf_maintenance_3d.png](../outputs/shelf_maintenance_3d.png)。
+- 页面 API：`GET /shelf-inspector/api/features`（列表）、`POST /shelf-inspector/api/features`（JSON dataURL 提交两张图 + 名称）、`GET /shelf-inspector/api/feature-image?id=&kind=product|slot`、`POST /shelf-inspector/api/validate`（JSON dataURL 图片 → 预测 + 置信度 + 概率 + 相似度）；均走 DSH connection.requestRejection 校验。验证记录写 `logs/feature_validations.jsonl` 与 `outputs/feature_validations/`。新增货架维护 API：`GET /shelf-inspector/api/shelves`、`POST /shelf-inspector/api/shelves`（id 缺省=新建；校验名称、1–8 层/排、网格尺寸与 SKU 合法性；返回更新后的货架列表）。旧的 `/status`、`/check`、`/image` 与 `shelf_check` 仍保留给对话工具/整架分格检查。
 - 离线自测：`scripts/test_plugin_api.mjs`（整架分格 API）与 `scripts/test_feature_api.mjs`（特征列表/录入/图片/验证及清理）；页面访问记录在 `logs/ui_access.jsonl`。
 
 ## 工具
@@ -42,7 +43,7 @@
 
 - 插件包位于项目根目录下一级（当前即 `模型/dsh-shelf-inspector/`），默认项目根 = 插件目录父目录；移动插件目录可设 `SHELF_PROJECT_ROOT`，Python 默认 `python`，可用 `SHELF_PYTHON` 覆盖。
 - Python 依赖：`numpy`、`opencv-python`（cv2）、`Pillow`。无需 torch / sklearn / 联网。
-- 项目根关键文件：`scripts/shelf_bin_check.py`、`scripts/shelf_feature_ops.py`、`scripts/train_pile_model.py`、`scripts/preprocess.py`、`config/skus.json`、`config/planogram_bins.json`、`models/pile_clf.npz`、`models/pile_train_metrics.json`、`data/feature_entries/entries.json`（首次打开页面若缺失会自动 seed）。
+- 项目根关键文件：`scripts/shelf_bin_check.py`、`scripts/shelf_feature_ops.py`、`scripts/train_pile_model.py`、`scripts/preprocess.py`、`config/skus.json`、`config/planogram_bins.json`、`models/pile_clf.npz`、`models/pile_train_metrics.json`、`data/feature_entries/entries.json`（首次打开页面若缺失会自动 seed）、`data/shelf_maintenance.json`（首次打开货架维护会自动 seed 默认货架）。
 - 当前 4 个 SKU + other：`lays_original`（乐事原味 70g）、`lays_cucumber`（乐事黄瓜味 70g）、`oreo_original`（奥利奥原味 97g）、`xiangbala_egg`（乡巴佬卤蛋·金顶黑袋单枚真空装）。
 - 类别按 `config/skus.json` 动态生成（other 固定最后一类）。新增 SKU：加参考图到 `data/raw/...`，在 `config/skus.json` 加条目，运行 `python scripts\preprocess.py`、`python scripts\train_pile_model.py`（或 `shelf_retrain`），再在分格 planogram 中安排隔间。
 - 每个隔间的期望 SKU 在 `config/planogram_bins.json`：L1 原味/黄瓜/卤蛋；L2 卤蛋/奥利奥/原味；L3 黄瓜/原味/奥利奥；L4 奥利奥/卤蛋/黄瓜。每个隔间是同一 SKU 的多件堆叠（堆头/散放），图为示意不表示精确件数。

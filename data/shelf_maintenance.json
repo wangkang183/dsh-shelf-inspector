@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "activeId": "shelf_4x4",
+ "updated_at": "2026-12-21 09:38:15",
+ "shelves": [
+  {
+   "id": "shelf_4x4",
+   "name": "四排四层货架",
+   "layers": 4,
+   "columns": 4,
+   "grid": [
+    [
+     "lays_original",
+     "lays_cucumber",
+     "oreo_original",
+     "xiangbala_egg"
+    ],
+    [
+     "xiangbala_egg",
+     "lays_original",
+     "lays_cucumber",
+     "oreo_original"
+    ],
+    [
+     "lays_cucumber",
+     "oreo_original",
+     "xiangbala_egg",
+     "lays_original"
+    ],
+    [
+     "oreo_original",
+     "xiangbala_egg",
+     "lays_original",
+     "lays_cucumber"
+    ]
+   ],
+   "updated_at": "2026-12-21 09:38:15"
+  },
+  {
+   "id": "recognition_c",
+   "name": "货架 C · 识别场景（4 层 × 3 隔间）",
+   "layers": 4,
+   "columns": 3,
+   "grid": [
+    [
+     "lays_original",
+     "lays_cucumber",
+     "xiangbala_egg"
+    ],
+    [
+     "xiangbala_egg",
+     "oreo_original",
+     "lays_original"
+    ],
+    [
+     "lays_cucumber",
+     "lays_original",
+     "oreo_original"
+    ],
+    [
+     "oreo_original",
+     "xiangbala_egg",
+     "lays_cucumber"
+    ]
+   ],
+   "updated_at": "2026-12-21 09:38:15"
+  }
+ ]
+}

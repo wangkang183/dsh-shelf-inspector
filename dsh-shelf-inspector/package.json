@@ -1,9 +1,9 @@
 {
   "name": "@local/shelf-inspector",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "零食货架陈列识别插件（v0.4 双 Tab 工作台，Ant Design 风格）：特征录入（单个商品特征图 + 单个格口特征图 → 商品特征信息列表）与真实验证（上传图片给出各 SKU 置信度）；左侧栏整页工作台 + shelf_status / shelf_check / shelf_retrain 本地工具。",
+  "description": "零食货架陈列识别插件（v0.5 三 Tab 工作台，Ant Design 风格）：特征录入、真实验证，以及货架维护——二维网格逐格维护每层每排的 SKU（默认四排四层 4×4，可调 1–8 层/排），并支持可拖拽旋转/缩放的三维货架查看；左侧栏整页工作台 + shelf_status / shelf_check / shelf_retrain 本地工具。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
