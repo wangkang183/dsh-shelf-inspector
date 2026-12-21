@@ -490,31 +490,33 @@ function featurePythonError(err) {
 
 const SHELF_STORE_REL = 'data/shelf_maintenance.json';
 const SHELF_SKUS = ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'];
+const SHELF_DEFAULT_QTY = { lays_original: 12, lays_cucumber: 12, oreo_original: 8, xiangbala_egg: 20 };
 const SHELF_DEFAULT_4X4 = [
   ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'],
   ['xiangbala_egg', 'lays_original', 'lays_cucumber', 'oreo_original'],
   ['lays_cucumber', 'oreo_original', 'xiangbala_egg', 'lays_original'],
   ['oreo_original', 'xiangbala_egg', 'lays_original', 'lays_cucumber'],
 ];
+function makeDemoRows(layers = 4, columns = 4) {
+  const names = ['第 1 排货架 · 薯片与卤蛋', '第 2 排货架 · 卤蛋与饼干', '第 3 排货架 · 饼干与薯片', '第 4 排货架 · 综合休食'];
+  const rows = [];
+  for (let r = 0; r < 4; r += 1) {
+    const grid = [];
+    for (let li = 0; li < layers; li += 1) {
+      const row = [];
+      for (let ci = 0; ci < columns; ci += 1) {
+        const sku = SHELF_DEFAULT_4X4[li % 4][(ci + r) % 4];
+        row.push({ sku, qty: SHELF_DEFAULT_QTY[sku] + (r % 2 === 0 ? 0 : 4) });
+      }
+      grid.push(row);
+    }
+    rows.push({ id: 'row_' + (r + 1), name: names[r], layers, columns, grid });
+  }
+  return rows;
+}
 function buildDefaultShelfStore(root) {
   const now = fmtLocal(new Date());
-  const shelves = [{
-    id: 'shelf_4x4', name: '四排四层货架（量贩零食店）', layers: 4, columns: 4,
-    grid: SHELF_DEFAULT_4X4.map((row) => row.slice()), updated_at: now,
-  }];
-  try {
-    const p = readJson(path.join(root, 'config', 'planogram_bins.json'));
-    if (p && Array.isArray(p.rows) && p.rows.length) {
-      const grid = p.rows.map((r) => (r.compartments || []).map((c) => SHELF_SKUS.includes(c.sku) ? c.sku : null));
-      if (grid.length && grid[0].length) {
-        shelves.push({
-          id: 'recognition_c', name: `货架 ${p.shelf_id || 'C'} · 识别场景（${grid.length} 层 × ${grid[0].length} 隔间）`,
-          layers: grid.length, columns: grid[0].length, grid, updated_at: now,
-        });
-      }
-    }
-  } catch { /* recognition planogram optional */ }
-  return { version: 1, activeId: 'shelf_4x4', updated_at: now, shelves };
+  return { version: 2, id: 'store_main', name: '量贩零食店（示例门店）', updated_at: now, rows: makeDemoRows() };
 }
 function readShelfStore(root) {
   try { return readJson(path.join(root, SHELF_STORE_REL)); } catch { return null; }
@@ -522,37 +524,53 @@ function readShelfStore(root) {
 function ensureShelfStore(root) {
   const p = path.join(root, SHELF_STORE_REL);
   const cur = readShelfStore(root);
-  if (cur && Array.isArray(cur.shelves) && cur.shelves.length) return cur;
+  if (cur && cur.version >= 2 && Array.isArray(cur.rows) && cur.rows.length) return cur;
   const store = buildDefaultShelfStore(root);
   try { writeFileSync(p, JSON.stringify(store, null, 1), 'utf8'); } catch { /* read-only fallback */ }
   return store;
 }
-function publicShelf(s) {
-  return { id: s.id, name: s.name, layers: s.layers, columns: s.columns, grid: s.grid, updated_at: s.updated_at || null };
+function publicShelfStore(store) {
+  return { version: 2, id: store.id || 'store_main', name: store.name, updated_at: store.updated_at || null,
+    rows: (store.rows || []).map((r) => ({ id: r.id, name: r.name, layers: r.layers, columns: r.columns, grid: r.grid })) };
+}
+function normalizeShelfCell(v, where) {
+  if (v === null || v === undefined || v === '' || v === 'empty') return null;
+  let sku = null, qty = null;
+  if (typeof v === 'string') { sku = v; qty = SHELF_DEFAULT_QTY[v] || 1; }
+  else if (typeof v === 'object') {
+    if (v.sku === null || v.sku === undefined || v.sku === '' || v.sku === 'empty') return null;
+    sku = v.sku; qty = Number(v.qty);
+  } else throw new Error(`${where} 的格口内容格式不正确。`);
+  if (!SHELF_SKUS.includes(sku)) throw new Error(`${where} 的 SKU「${sku}」未注册，只能选择 ${SHELF_SKUS.join(' / ')} 或空格口。`);
+  if (!Number.isInteger(qty) || qty < 1 || qty > 999) throw new Error(`${where} 的数量必须是 1–999 的整数（一个格口里堆放多少件该商品）。`);
+  return { sku, qty };
 }
 function validateShelfBody(body) {
   if (!body || typeof body !== 'object') throw new Error('请求体格式不正确');
   const name = String(body.name || '').trim();
-  if (!name) throw new Error('请填写货架名称。');
-  if (name.length > 40) throw new Error('货架名称请控制在 40 个字符以内。');
-  const layers = Number(body.layers); const columns = Number(body.columns);
-  if (!Number.isInteger(layers) || layers < 1 || layers > 8) throw new Error('层数必须是 1–8 的整数。');
-  if (!Number.isInteger(columns) || columns < 1 || columns > 8) throw new Error('排数（列数）必须是 1–8 的整数。');
-  if (!Array.isArray(body.grid) || body.grid.length !== layers) throw new Error(`二维网格行数必须等于层数（当前要求 ${layers} 行）。`);
-  const grid = [];
-  for (let r = 0; r < layers; r += 1) {
-    const row = body.grid[r];
-    if (!Array.isArray(row) || row.length !== columns) throw new Error(`第 L${r + 1} 层的格口数必须等于排数（当前要求 ${columns} 列）。`);
-    const norm = [];
-    for (let c = 0; c < columns; c += 1) {
-      const v = row[c];
-      if (v === null || v === undefined || v === '' || v === 'empty') { norm.push(null); continue; }
-      if (!SHELF_SKUS.includes(v)) throw new Error(`L${r + 1}-C${c + 1} 的 SKU「${v}」未注册，只能选择 ${SHELF_SKUS.join(' / ')} 或空格口。`);
-      norm.push(v);
+  if (!name) throw new Error('请填写门店名称。');
+  if (name.length > 40) throw new Error('门店名称请控制在 40 个字符以内。');
+  if (!Array.isArray(body.rows) || body.rows.length < 1 || body.rows.length > 8) throw new Error('门店至少要有 1 排货架，最多 8 排。');
+  const rows = [];
+  for (let ri = 0; ri < body.rows.length; ri += 1) {
+    const r = body.rows[ri];
+    if (!r || typeof r !== 'object') throw new Error(`第 ${ri + 1} 排货架格式不正确。`);
+    const rname = String(r.name || '').trim(); if (!rname) throw new Error(`请填写第 ${ri + 1} 排货架的名称。`); if (rname.length > 40) throw new Error(`第 ${ri + 1} 排货架名称请控制在 40 个字符以内。`);
+    const layers = Number(r.layers), columns = Number(r.columns);
+    if (!Number.isInteger(layers) || layers < 1 || layers > 8) throw new Error(`${rname} 的层数必须是 1–8 的整数。`);
+    if (!Number.isInteger(columns) || columns < 1 || columns > 8) throw new Error(`${rname} 的每层格口数必须是 1–8 的整数。`);
+    if (!Array.isArray(r.grid) || r.grid.length !== layers) throw new Error(`${rname} 的二维网格行数必须等于层数（当前要求 ${layers} 行）。`);
+    const grid = [];
+    for (let li = 0; li < layers; li += 1) {
+      const row = r.grid[li];
+      if (!Array.isArray(row) || row.length !== columns) throw new Error(`${rname} 第 L${li + 1} 层的格口数必须等于每层格口数（当前要求 ${columns} 列）。`);
+      const norm = [];
+      for (let ci = 0; ci < columns; ci += 1) norm.push(normalizeShelfCell(row[ci], `${rname} L${li + 1}-C${ci + 1}`));
+      grid.push(norm);
     }
-    grid.push(norm);
+    rows.push({ id: (typeof r.id === 'string' && /^[A-Za-z0-9_-]+$/.test(r.id)) ? r.id : ('row_' + Date.now().toString(36) + '_' + (ri + 1)), name: rname, layers, columns, grid });
   }
-  return { name, layers, columns, grid };
+  return { name, rows };
 }
 
 function registerApi(ctx) {
@@ -672,34 +690,26 @@ function registerApi(ctx) {
     } catch (err) { sendJson(res, 400, { ok: false, error: featurePythonError(err) }); }
   });
 
-  add('/shelves', async (req, res) => {
+  add('/store', async (req, res) => {
     if (refuseUnadmitted(ctx, req, res)) return;
     const root = projectRoot();
     try {
       if (req.method === 'GET') {
         const store = ensureShelfStore(root);
-        return sendJson(res, 200, { ok: true, activeId: store.activeId || (store.shelves[0] && store.shelves[0].id) || '', shelves: (store.shelves || []).map(publicShelf), updated_at: store.updated_at || null });
+        return sendJson(res, 200, { ok: true, store: publicShelfStore(store) });
       }
       if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: '仅支持 GET / POST' });
       let body;
       try { body = JSON.parse((await readBody(req, 1024 * 1024)) || '{}'); } catch { return sendJson(res, 400, { ok: false, error: '请求体不是合法的 JSON' }); }
       const v = validateShelfBody(body);
-      const store = ensureShelfStore(root); const now = fmtLocal(new Date());
-      let shelf = null;
-      if (typeof body.id === 'string' && body.id.trim()) {
-        shelf = (store.shelves || []).find((s) => s.id === body.id.trim());
-        if (!shelf) return sendJson(res, 404, { ok: false, error: '要保存的货架不存在，可能已被删除或数据文件被重置。' });
-        shelf.name = v.name; shelf.layers = v.layers; shelf.columns = v.columns; shelf.grid = v.grid; shelf.updated_at = now;
-      } else {
-        const id = 'shelf_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
-        shelf = { id, name: v.name, layers: v.layers, columns: v.columns, grid: v.grid, updated_at: now };
-        store.shelves = [...(store.shelves || []), shelf];
-      }
-      store.activeId = shelf.id; store.version = 1; store.updated_at = now;
+      const cur = ensureShelfStore(root); const now = fmtLocal(new Date());
+      const seen = new Set();
+      const rows = v.rows.map((r, i) => { let id = r.id; if (seen.has(id)) id = 'row_' + Date.now().toString(36) + '_' + i + '_' + Math.random().toString(36).slice(2, 4); seen.add(id); return Object.assign({}, r, { id }); });
+      const store = { version: 2, id: cur.id || 'store_main', name: v.name, updated_at: now, rows };
       await mkdir(path.join(root, 'data'), { recursive: true });
       writeFileSync(path.join(root, SHELF_STORE_REL), JSON.stringify(store, null, 1), 'utf8');
-      try { appendFileSync(path.join(root, 'logs', 'ui_access.jsonl'), JSON.stringify({ ts: new Date().toISOString(), event: 'shelf_save', id: shelf.id, layers: shelf.layers, columns: shelf.columns }) + '\n'); } catch { /* diagnostics only */ }
-      sendJson(res, 200, { ok: true, shelf: publicShelf(shelf), activeId: store.activeId, shelves: store.shelves.map(publicShelf), updated_at: store.updated_at });
+      try { appendFileSync(path.join(root, 'logs', 'ui_access.jsonl'), JSON.stringify({ ts: new Date().toISOString(), event: 'store_save', rows: rows.length, cells: rows.reduce((a, r) => a + r.layers * r.columns, 0) }) + '\n'); } catch { /* diagnostics only */ }
+      sendJson(res, 200, { ok: true, store: publicShelfStore(store) });
     } catch (err) { sendJson(res, 400, { ok: false, error: String((err && err.message) || err) }); }
   });
 

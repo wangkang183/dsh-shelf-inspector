@@ -20,6 +20,7 @@ window.__ModuleLoader__.load({
       { id: 'xiangbala_egg', name: '乡巴佬卤蛋', short: '卤蛋', color: '#A97B42', text: '#ffffff' },
     ];
     const SKU_BY_ID = {}; SKU_OPTIONS.forEach(function (s) { SKU_BY_ID[s.id] = s; });
+    const SKU_DEFAULT_QTY = { lays_original: 12, lays_cucumber: 12, oreo_original: 8, xiangbala_egg: 20 };
     const SHELF_EXAMPLE_4X4 = [
       ['lays_original', 'lays_cucumber', 'oreo_original', 'xiangbala_egg'],
       ['xiangbala_egg', 'lays_original', 'lays_cucumber', 'oreo_original'],
@@ -215,9 +216,9 @@ window.__ModuleLoader__.load({
 .si-antd .ad-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #8c8c8c; }
 .si-antd .ad-legend-item { display: inline-flex; align-items: center; gap: 5px; }
 .si-antd .ad-legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.si-antd .ad-shelf3d { position: relative; height: 550px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 36%, #fffef7 0%, #fff3ce 52%, #ffe3a1 100%); border: 1px solid #f2ddb0; perspective: 1500px; touch-action: none; cursor: grab; user-select: none; }
+.si-antd .ad-shelf3d { position: relative; height: 550px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 36%, #fffef7 0%, #fff3ce 52%, #ffe3a1 100%); border: 1px solid #f2ddb0; perspective: 2600px; touch-action: none; cursor: grab; user-select: none; }
 .si-antd .ad-shelf3d.is-dragging { cursor: grabbing; }
-.si-antd .ad-shelf3d-persp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1500px; }
+.si-antd .ad-shelf3d-persp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 2600px; }
 .si-antd .ad-shelf3d-scale { transform-style: preserve-3d; }
 .si-antd .ad-shelf3d-scene { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
 .si-antd .ad-cube { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
@@ -229,6 +230,18 @@ window.__ModuleLoader__.load({
 .si-antd .ad-slider-group { display: flex; align-items: center; gap: 8px; }
 .si-antd .ad-slider-group input[type=range] { width: 130px; accent-color: #1677ff; }
 .si-antd .ad-slider-val { width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: rgba(0,0,0,.65); }
+
+.si-antd .ad-shelf-new { border-style: dashed; color: #1677ff; display: inline-flex; align-items: center; justify-content: center; min-height: 58px; }
+.si-antd .ad-shelf-new:hover { background: #f0f7ff; }
+.si-antd .ad-grid2d-cell { min-width: 132px; }
+.si-antd .ad-grid2d-qty { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #8c8c8c; }
+.si-antd .ad-grid2d-qty input { width: 64px; height: 28px; border: 1px solid #d9d9d9; border-radius: 6px; padding: 2px 6px; font: inherit; font-size: 13px; color: rgba(0,0,0,.88); background: #fff; outline: none; }
+.si-antd .ad-grid2d-qty input:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(5,145,255,.1); }
+.si-antd .ad-grid2d-qty input:disabled { background: #f5f5f5; color: #bfbfbf; cursor: not-allowed; }
+.si-antd .ad-grid2d-cell.is-empty .ad-grid2d-qty { opacity: .55; }
+.si-antd .ad-unit3d { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.si-antd .ad-divider-line { border-top: 1px solid #f0f0f0; margin: 16px 0 14px; }
+.si-antd .ad-row-hint { font-size: 12px; color: #8c8c8c; margin: 10px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 `;
 
     function shadeHex(hex, f) {
@@ -617,31 +630,39 @@ window.__ModuleLoader__.load({
     }
 
     function Shelf2D(props) {
-      const d = props.draft; const cols = d.columns; const cells = [];
-      cells.push(h('div', { key: 'corner', className: 'ad-grid2d-corner' }, '层 ＼ 排'));
-      for (let ci = 0; ci < cols; ci += 1) cells.push(h('div', { key: 'ch' + ci, className: 'ad-grid2d-colhead' }, 'C' + (ci + 1), h('span', null, '第 ' + (ci + 1) + ' 排')));
-      for (let ri = 0; ri < d.layers; ri += 1) {
+      const row = props.row; const cols = row.columns; const cells = [];
+      cells.push(h('div', { key: 'corner', className: 'ad-grid2d-corner' }, '层 ＼ 列'));
+      for (let ci = 0; ci < cols; ci += 1) cells.push(h('div', { key: 'ch' + ci, className: 'ad-grid2d-colhead' }, 'C' + (ci + 1), h('span', null, '第 ' + (ci + 1) + ' 列')));
+      for (let ri = 0; ri < row.layers; ri += 1) {
         cells.push(h('div', { key: 'rl' + ri, className: 'ad-grid2d-rowlabel' }, h('b', null, 'L' + (ri + 1)), h('span', null, '第 ' + (ri + 1) + ' 层')));
         for (let ci = 0; ci < cols; ci += 1) {
-          const sku = d.grid[ri] && d.grid[ri][ci]; const meta = sku ? SKU_BY_ID[sku] : null;
+          const cell = row.grid[ri] && row.grid[ri][ci]; const sku = cell ? cell.sku : null; const qty = cell ? cell.qty : null; const meta = sku ? SKU_BY_ID[sku] : null;
           cells.push(h('div', { key: 'c' + ri + '-' + ci, className: 'ad-grid2d-cell' + (meta ? '' : ' is-empty'), style: meta ? { borderTopColor: meta.color } : null },
             h('div', { className: 'ad-grid2d-cellhead' },
               h('span', { className: 'ad-grid2d-id' }, 'L' + (ri + 1) + '-C' + (ci + 1)),
               meta ? h('span', { className: 'ad-grid2d-swatch', style: { background: meta.color } }) : h('span', { className: 'ad-grid2d-empty' }, '空格口')),
-            h('select', { className: 'ad-select ad-grid2d-select', value: sku || '', onChange: (e) => props.onCell(ri, ci, e.target.value || null), 'aria-label': '格口 L' + (ri + 1) + '-C' + (ci + 1) },
+            h('select', { className: 'ad-select ad-grid2d-select', value: sku || '', onChange: (e) => props.onSku(ri, ci, e.target.value || null), 'aria-label': '格口 L' + (ri + 1) + '-C' + (ci + 1) + ' SKU' },
               h('option', { value: '' }, '空格口'),
-              SKU_OPTIONS.map((o) => h('option', { key: o.id, value: o.id }, o.name)))));
+              SKU_OPTIONS.map((o) => h('option', { key: o.id, value: o.id }, o.name))),
+            h('div', { className: 'ad-grid2d-qty' }, '数量',
+              h('input', { type: 'number', min: 1, max: 999, step: 1, value: meta ? (qty === null || qty === undefined ? '' : qty) : '', disabled: !meta, placeholder: meta ? String(SKU_DEFAULT_QTY[sku] || 1) : '—',
+                onChange: (e) => { const raw = e.target.value; if (raw === '') { props.onQty(ri, ci, ''); return; } const n = parseInt(raw, 10); if (Number.isFinite(n)) props.onQty(ri, ci, Math.max(1, Math.min(999, n))); }, 'aria-label': '格口 L' + (ri + 1) + '-C' + (ci + 1) + ' 数量' }),
+              h('span', null, '件 / 堆'))));
         }
       }
-      return h('div', { className: 'ad-grid2d-wrap' }, h('div', { className: 'ad-grid2d', style: { gridTemplateColumns: '64px repeat(' + cols + ', minmax(118px, 1fr))' } }, cells));
+      return h('div', { className: 'ad-grid2d-wrap' }, h('div', { className: 'ad-grid2d', style: { gridTemplateColumns: '64px repeat(' + cols + ', minmax(132px, 1fr))' } }, cells));
     }
 
     function Cube(props) {
       const w = props.w, hgt = props.h, d = props.d, c = props.color;
-      const face = (fw, fh, tr, bg, label, color, img) => h('div', { className: 'ad-face', style: Object.assign({ width: fw + 'px', height: fh + 'px', background: bg, transform: tr }, img ? { backgroundImage: 'url("' + img + '")', backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', backgroundColor: '#faf6ec' } : {}) },
-        !img && label ? h('span', { className: 'ad-face-label', style: { color: color || '#ffffff', fontSize: props.labelSize || '11px', fontWeight: props.fontWeight || 600 } }, label) : null);
+      const face = (fw, fh, tr, bg, label, color, img, front) => {
+        const st = { width: fw + 'px', height: fh + 'px', background: bg, transform: tr };
+        if (img) Object.assign(st, { backgroundImage: 'url("' + img + '")', backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', backgroundColor: '#faf6ec' });
+        if (front && !img && label) Object.assign(st, { display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 3px' });
+        return h('div', { className: 'ad-face', style: st }, !img && label ? h('span', { className: 'ad-face-label', style: { color: color || '#ffffff', fontSize: props.labelSize || '11px', fontWeight: props.fontWeight || 600 } }, label) : null);
+      };
       return h('div', { className: 'ad-cube', style: { transform: 'translate3d(' + props.cx + 'px,' + props.cy + 'px,' + props.cz + 'px)', pointerEvents: props.onHover ? 'auto' : 'none' }, onPointerEnter: props.onHover, onPointerLeave: props.onLeave },
-        face(w, hgt, 'translate(-50%,-50%) translateZ(' + (d / 2) + 'px)', c, props.label, props.textColor, props.image),
+        face(w, hgt, 'translate(-50%,-50%) translateZ(' + (d / 2) + 'px)', c, props.label, props.textColor, props.image, true),
         face(w, hgt, 'translate(-50%,-50%) rotateY(180deg) translateZ(' + (d / 2) + 'px)', shadeHex(c, 0.82)),
         face(d, hgt, 'translate(-50%,-50%) rotateY(90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.72)),
         face(d, hgt, 'translate(-50%,-50%) rotateY(-90deg) translateZ(' + (w / 2) + 'px)', shadeHex(c, 0.80)),
@@ -649,198 +670,225 @@ window.__ModuleLoader__.load({
         face(w, d, 'translate(-50%,-50%) rotateX(-90deg) translateZ(' + (hgt / 2) + 'px)', shadeHex(c, 0.62)));
     }
 
-    function Shelf3D(props) {
-      const layers = props.layers, columns = props.columns, grid = props.grid;
-      const [yaw, setYaw] = useState(-28); const [pitch, setPitch] = useState(16); const [zoom, setZoom] = useState(1);
-      const [drag, setDrag] = useState(null); const [hover, setHover] = useState('');
-      useEffect(() => {
-        if (!drag) return undefined;
-        const move = (ev) => {
-          const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-          setYaw(Math.max(-78, Math.min(78, Math.round((drag.yaw + dx * 0.42) * 10) / 10)));
-          setPitch(Math.max(-28, Math.min(68, Math.round((drag.pitch + dy * 0.32) * 10) / 10)));
-        };
-        const up = () => setDrag(null);
-        window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
-        return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
-      }, [drag]);
+    function shelfUnitNodes(row, rowIndex, setHover, compact) {
+      const layers = row.layers, columns = row.columns, grid = row.grid || [];
       const CW = 98, CH = 86, D = 78; const W = columns * CW, H = layers * CH; const nodes = [];
       const add = (p) => { nodes.push(h(Cube, Object.assign({ key: 'cube' + nodes.length }, p))); };
       const YELLOW = '#FFD23F', YELLOW_DEEP = '#F5B800', CREAM = '#FBF8F0';
-      // 端架/中岛架同款：亮黄色钢架 + 米白层板 + 顶部黄色灯箱招牌
-      add({ cx: 0, cy: -(H / 2 + 36), cz: 0, w: W + 46, h: 32, d: 10, color: YELLOW, label: '量贩零食店 · 四排四层货架', labelSize: '18px', textColor: '#3f2d00' });
-      add({ cx: 0, cy: 0, cz: -D / 2 - 9, w: W + 26, h: H + 22, d: 5, color: CREAM });
+      const signName = row.name.length > 16 ? row.name.slice(0, 15) + '…' : row.name;
+      const signSize = Math.max(10, Math.min(17, Math.round((W + 20) / Math.max(5, signName.length) * 1.05)));
+      add({ cx: 0, cy: -(H / 2 + 36), cz: 0, w: W + 46, h: 32, d: 10, color: YELLOW, label: signName, labelSize: signSize + 'px', textColor: '#3f2d00' });
+      add({ cx: 0, cy: 0, cz: -D / 2 - 9, w: W + 26, h: H + 22, d: 5, color: '#FBF8F0' });
       add({ cx: -(W / 2 + 10), cy: 0, cz: 0, w: 15, h: H + 26, d: D + 20, color: YELLOW });
       add({ cx: W / 2 + 10, cy: 0, cz: 0, w: 15, h: H + 26, d: D + 20, color: YELLOW });
       add({ cx: 0, cy: -(H / 2 + 11), cz: 0, w: W + 36, h: 12, d: D + 20, color: YELLOW });
       add({ cx: 0, cy: H / 2 + 14, cz: 0, w: W + 38, h: 18, d: D + 24, color: YELLOW_DEEP });
       for (let ri = 0; ri < layers; ri += 1) {
-        const rowTop = -H / 2 + ri * CH; const yBottom = rowTop + CH; const row = grid[ri] || [];
-        // 层板（浅米白）+ 前沿黄色价签条
+        const rowTop = -H / 2 + ri * CH; const yBottom = rowTop + CH; const rowCells = grid[ri] || [];
         add({ cx: 0, cy: yBottom, cz: 0, w: W + 14, h: 8, d: D + 12, color: '#F3EFE4' });
         add({ cx: 0, cy: yBottom + 1, cz: D / 2 + 4, w: W + 14, h: 13, d: 6, color: YELLOW });
         for (let ci = 0; ci < columns; ci += 1) {
-          const cx = -W / 2 + ci * CW + CW / 2; const sku = row[ci]; const meta = sku ? SKU_BY_ID[sku] : null;
-          // 白色价签贴片（空白占位，不编造价格）
-          add({ cx, cy: yBottom + 1, cz: D / 2 + 7.6, w: 46, h: 9, d: 1.5, color: '#FFFFFF' });
-          if (meta) {
-            const img = API_BASE + '/feature-image?id=builtin_' + sku + '&kind=product';
-            const tip = 'L' + (ri + 1) + '-C' + (ci + 1) + ' · ' + meta.name + '（整堆同款多件）';
-            const onHover = () => setHover(tip); const onLeave = () => setHover('');
-            if (sku === 'oreo_original') {
-              // 奥利奥盒装：一格内横向叠放 3 盒，包装图贴在前脸
-              const bw = 56, bh = 21, bd = 22; const baseY = yBottom - 5 - bh / 2;
-              for (let st = 0; st < 3; st += 1) add({ cx, cy: baseY - st * (bh + 0.8), cz: 4, w: bw, h: bh, d: bd, color: meta.color, image: img, onHover, onLeave });
-            } else if (sku === 'xiangbala_egg') {
-              // 卤蛋小袋：前后两排立放（前排 3 袋 + 后排 2 袋 = 5 袋一堆）
-              const rows = [{ z: 9, xs: [-26, 0, 26], w: 25, h: 30 }, { z: -9, xs: [-13, 13], w: 24, h: 28 }];
-              rows.forEach((rr, k) => rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -3 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 8, color: meta.color, image: img, onHover, onLeave })));
-            } else {
-              // 乐事袋装：前后两排立放（前排 2 袋 + 后排 2 袋 = 4 袋一堆）
-              const rows = [{ z: 9, xs: [-20, 20], w: 35, h: 49 }, { z: -9, xs: [-18, 18], w: 33, h: 45 }];
-              rows.forEach((rr, k) => rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -2 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 9, color: meta.color, image: img, onHover, onLeave })));
-            }
+          const cx = -W / 2 + ci * CW + CW / 2; const cell = rowCells[ci]; const sku = cell ? cell.sku : null; const qty = cell && cell.qty !== '' && cell.qty !== null ? Number(cell.qty) : 0; const meta = sku ? SKU_BY_ID[sku] : null;
+          // 白色价签：直接显示该格口堆放件数（如 ×20）
+          add({ cx, cy: yBottom + 1, cz: D / 2 + 7.6, w: 46, h: 9, d: 1.5, color: '#FFFFFF', label: meta ? '×' + qty : '', textColor: '#ad4e00', labelSize: '10px', fontWeight: 700 });
+          if (!meta) continue;
+          const img = API_BASE + '/feature-image?id=builtin_' + sku + '&kind=product';
+          const tip = row.name + ' · L' + (ri + 1) + '-C' + (ci + 1) + ' · ' + meta.name + ' ×' + qty + ' 件';
+          const onHover = () => setHover(tip); const onLeave = () => setHover('');
+          if (sku === 'oreo_original') {
+            const bw = 56, bh = 21, bd = 22; const stackN = compact ? (qty >= 8 ? 2 : 1) : (qty >= 16 ? 4 : 3); const baseY = yBottom - 5 - bh / 2;
+            for (let st = 0; st < stackN; st += 1) add({ cx, cy: baseY - st * (bh + 0.8), cz: 4, w: bw, h: bh, d: bd, color: meta.color, image: img, onHover, onLeave });
+          } else if (sku === 'xiangbala_egg') {
+            const rows = compact ? [{ z: 9, xs: [-26, 0, 26], w: 25, h: 30 }] : [{ z: 9, xs: [-26, 0, 26], w: 25, h: 30 }, { z: -9, xs: [-13, 13], w: 24, h: 28 }];
+            rows.forEach((rr, k) => { if (k > 0 && qty < 5) return; rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -3 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 8, color: meta.color, image: img, onHover, onLeave })); });
+          } else {
+            const rows = compact ? [{ z: 9, xs: [-20, 20], w: 35, h: 49 }] : [{ z: 9, xs: [-20, 20], w: 35, h: 49 }, { z: -9, xs: [-18, 18], w: 33, h: 45 }];
+            rows.forEach((rr, k) => { if (k > 0 && qty < 3) return; rr.xs.forEach((xo) => add({ cx: cx + xo, cy: yBottom - 5 - rr.h / 2 - (k ? -2 : 0), cz: rr.z, w: rr.w, h: rr.h, d: 9, color: meta.color, image: img, onHover, onLeave })); });
           }
         }
         for (let ci = 1; ci < columns; ci += 1) {
           const dx = -W / 2 + ci * CW;
-          // 磨砂亚克力/PVC 分隔板（量贩零食店常见的 L 型挡板）
           add({ cx: dx, cy: rowTop + CH / 2, cz: 0, w: 4, h: CH - 8, d: D - 12, color: '#E8EEF1' });
         }
       }
+      return nodes;
+    }
+
+    function Shelf3D(props) {
+      const rows = props.rows || []; const activeId = props.activeId;
+      const [scope, setScope] = useState(rows.length > 1 ? 'store' : 'row');
+      const [yaw, setYaw] = useState(rows.length > 1 ? -45 : -28); const [pitch, setPitch] = useState(rows.length > 1 ? 28 : 16); const [zoom, setZoom] = useState(rows.length > 1 ? 0.55 : 1);
+      const [drag, setDrag] = useState(null); const [hover, setHover] = useState('');
+      useEffect(() => {
+        if (!drag) return undefined;
+        const move = (ev) => {
+          const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+          setYaw(Math.max(-80, Math.min(80, Math.round((drag.yaw + dx * 0.42) * 10) / 10)));
+          setPitch(Math.max(-28, Math.min(70, Math.round((drag.pitch + dy * 0.32) * 10) / 10)));
+        };
+        const up = () => setDrag(null);
+        window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+        return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+      }, [drag]);
+      const switchScope = (sc) => {
+        if (sc === scope) return;
+        setScope(sc); setHover('');
+        if (sc === 'store') { setYaw(-45); setPitch(28); setZoom(rows.length > 1 ? 0.55 : 1); } else { setYaw(-28); setPitch(16); setZoom(1); }
+      };
       const preset = (y, p, z) => { setYaw(y); setPitch(p); setZoom(z); };
+      const shown = scope === 'store' ? rows : rows.filter((r) => r.id === activeId);
+      const n = shown.length; const gap = 185; const nodes = [];
+      const totalCells = rows.reduce((a, r) => a + r.layers * r.columns, 0);
+      shown.forEach((row, idxInShown) => {
+        const idx = rows.findIndex((r) => r.id === row.id);
+        const oz = scope === 'store' ? ((rows.length - 1) / 2 - idx) * gap : 0;
+        nodes.push(h('div', { key: row.id, className: 'ad-unit3d', style: { transform: 'translate3d(0px,0px,' + oz + 'px)' } }, shelfUnitNodes(row, idx, setHover, scope === 'store' && rows.length > 1)));
+      });
+      const activeRow = rows.find((r) => r.id === activeId) || rows[0];
+      const badge = scope === 'store' ? (rows.length + ' 排货架 · ' + totalCells + ' 个格口') : (activeRow ? (activeRow.name + ' · ' + activeRow.layers + ' 层 × ' + activeRow.columns + ' 格口') : '');
       return h('div', null,
+        h('div', { className: 'ad-row-hint' },
+          h('span', null, '三维查看：门店全览显示全部货架排；悬停包装可看格口、SKU 与件数（价签上的 ×N 即该格口堆放件数）。'),
+          h('span', { className: 'ad-tag is-orange' }, '每格一堆同款多件')),
         h('div', { className: 'ad-shelf3d' + (drag ? ' is-dragging' : ''),
           onPointerDown: (e) => { if (e.button !== 0) return; setDrag({ x: e.clientX, y: e.clientY, yaw, pitch }); },
-          onDoubleClick: () => preset(-28, 16, 1) },
+          onDoubleClick: () => { if (scope === 'store') preset(-45, 28, rows.length > 1 ? 0.55 : 1); else preset(-28, 16, 1); } },
           h('div', { className: 'ad-shelf3d-persp' },
             h('div', { className: 'ad-shelf3d-scale', style: { transform: 'scale(' + zoom + ')' } },
               h('div', { className: 'ad-shelf3d-scene', style: { transform: 'rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)' } }, nodes))),
-          h('div', { className: 'ad-shelf3d-hint' }, hover || '拖拽旋转查看 · 双击复位 · 悬停包装看格口'),
-          h('div', { className: 'ad-shelf3d-badge' }, layers + ' 层 × ' + columns + ' 排 · ' + (layers * columns) + ' 个格口')),
+          h('div', { className: 'ad-shelf3d-hint' }, hover || '拖拽旋转查看门店货架 · 双击复位 · 悬停包装看格口与件数'),
+          h('div', { className: 'ad-shelf3d-badge' }, badge)),
         h('div', { className: 'ad-shelf3d-controls' },
-          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(-28, 16, 1) }, '斜视'),
-          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 0, 1) }, '正面'),
-          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(0, 42, 1) }, '俯视'),
+          rows.length > 1 ? h(React.Fragment, null,
+            h('button', { type: 'button', className: 'ad-btn' + (scope === 'store' ? ' is-primary' : ''), onClick: () => switchScope('store') }, '门店全览'),
+            h('button', { type: 'button', className: 'ad-btn' + (scope === 'row' ? ' is-primary' : ''), onClick: () => switchScope('row') }, '当前排'),
+            h('span', { style: { width: '1px', height: '18px', background: '#e8e8e8' } })) : null,
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(scope === 'store' ? -45 : -28, scope === 'store' ? 28 : 16, scope === 'store' ? 0.55 : 1) }, '斜视'),
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => { if (scope === 'store') preset(-68, 18, 0.55); else preset(0, 0, 1); } }, scope === 'store' ? '侧视' : '正面'),
+          h('button', { type: 'button', className: 'ad-btn', onClick: () => preset(scope === 'store' ? -18 : 0, scope === 'store' ? 55 : 42, scope === 'store' ? 0.55 : 1) }, '俯视'),
           h('span', { className: 'ad-slider-group' }, '水平旋转', h('input', { type: 'range', min: -75, max: 75, step: 1, value: yaw, onChange: (e) => setYaw(Number(e.target.value)), 'aria-label': '水平旋转' }), h('span', { className: 'ad-slider-val' }, Math.round(yaw) + '°')),
           h('span', { className: 'ad-slider-group' }, '俯仰', h('input', { type: 'range', min: -25, max: 65, step: 1, value: pitch, onChange: (e) => setPitch(Number(e.target.value)), 'aria-label': '俯仰角' }), h('span', { className: 'ad-slider-val' }, Math.round(pitch) + '°')),
-          h('span', { className: 'ad-slider-group' }, '缩放', h('input', { type: 'range', min: 0.55, max: 1.3, step: 0.01, value: zoom, onChange: (e) => setZoom(Number(e.target.value)), 'aria-label': '缩放' }), h('span', { className: 'ad-slider-val' }, Math.round(zoom * 100) + '%'))));
+          h('span', { className: 'ad-slider-group' }, '缩放', h('input', { type: 'range', min: 0.45, max: 1.3, step: 0.01, value: zoom, onChange: (e) => setZoom(Number(e.target.value)), 'aria-label': '缩放' }), h('span', { className: 'ad-slider-val' }, Math.round(zoom * 100) + '%'))));
     }
 
     function ShelfTab() {
-      const [shelves, setShelves] = useState([]);
-      const [activeId, setActiveId] = useState('');
-      const [draft, setDraft] = useState(null);
-      const [savedSnapshot, setSavedSnapshot] = useState('');
-      const [loading, setLoading] = useState(true);
-      const [saving, setSaving] = useState(false);
-      const [creating, setCreating] = useState(false);
-      const [error, setError] = useState('');
-      const [notice, setNotice] = useState('');
-      const [view, setView] = useState('2d');
+      const [draft, setDraft] = useState(null); const [savedStore, setSavedStore] = useState(null); const [savedSnapshot, setSavedSnapshot] = useState('');
+      const [activeRowId, setActiveRowId] = useState('');
+      const [loading, setLoading] = useState(true); const [saving, setSaving] = useState(false);
+      const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [view, setView] = useState('2d');
 
-      const cloneShelf = (s) => ({ id: s.id, name: s.name, layers: s.layers, columns: s.columns, grid: (s.grid || []).map((r) => r.slice()), updated_at: s.updated_at || '' });
-      const snapOf = (s) => JSON.stringify({ name: s.name, layers: s.layers, columns: s.columns, grid: s.grid });
-      const applyLoaded = (list, wantedId) => {
-        const arr = list || [];
-        const cur = arr.find((x) => x.id === wantedId) || arr[0];
-        setShelves(arr);
-        if (cur) { setActiveId(cur.id); setDraft(cloneShelf(cur)); setSavedSnapshot(snapOf(cur)); } else { setActiveId(''); setDraft(null); setSavedSnapshot(''); }
-      };
+      const cloneStore = (s) => ({ id: s.id, name: s.name, updated_at: s.updated_at || '', rows: (s.rows || []).map((r) => ({ id: r.id, name: r.name, layers: r.layers, columns: r.columns, grid: (r.grid || []).map((row) => row.map((c) => c ? { sku: c.sku, qty: c.qty } : null)) })) });
+      const snapOf = (s) => JSON.stringify({ name: s.name, rows: (s.rows || []).map((r) => ({ id: r.id, name: r.name, layers: r.layers, columns: r.columns, grid: r.grid })) });
+      const statsOf = (s) => { const o = { rows: 0, cells: 0, filled: 0, units: 0 }; if (!s) return o; o.rows = s.rows.length; for (const r of s.rows) for (const row of r.grid) for (const c of row) { o.cells += 1; if (c && c.sku) { o.filled += 1; o.units += Number(c.qty) || 0; } } return o; };
+      const rowStats = (r) => { let filled = 0, units = 0; for (const row of r.grid) for (const c of row) { if (c && c.sku) { filled += 1; units += Number(c.qty) || 0; } } return { filled, units }; };
       const load = useCallback(async () => {
         setLoading(true);
-        try { const d = await api('/shelves'); applyLoaded(d.shelves || [], d.activeId); setError(''); }
-        catch (e) { setError(String((e && e.message) || e)); }
+        try {
+          const d = await api('/store'); const st = cloneStore(d.store);
+          setDraft(st); setSavedStore(cloneStore(d.store)); setSavedSnapshot(snapOf(st));
+          setActiveRowId(st.rows[0] ? st.rows[0].id : ''); setError('');
+        } catch (e) { setError(String((e && e.message) || e)); }
         finally { setLoading(false); }
       }, []);
       useEffect(() => { load(); }, [load]);
-      const saved = shelves.find((s) => s.id === activeId) || null;
       const dirty = !!(draft && savedSnapshot && snapOf(draft) !== savedSnapshot);
+      const activeRow = draft ? (draft.rows.find((r) => r.id === activeRowId) || draft.rows[0] || null) : null;
+      const stats = statsOf(draft);
+      const updateRow = (rowId, fn) => setDraft((prev) => Object.assign({}, prev, { rows: prev.rows.map((r) => r.id === rowId ? fn(r) : r) }));
+      const patchActiveRow = (fn) => { if (!activeRow) return; updateRow(activeRow.id, fn); };
 
-      const selectShelf = (s) => {
-        if (!s || s.id === activeId) return;
-        if (dirty && typeof window !== 'undefined' && window.confirm && !window.confirm('当前货架有未保存修改，切换后会丢失，继续吗？')) return;
-        setActiveId(s.id); setDraft(cloneShelf(s)); setSavedSnapshot(snapOf(s)); setError(''); setNotice('');
-      };
+      const onSku = (ri, ci, val) => { patchActiveRow((r) => { const grid = r.grid.map((row, y) => y === ri ? row.map((c, x) => x === ci ? (val ? { sku: val, qty: (c && c.sku === val && c.qty) ? c.qty : (SKU_DEFAULT_QTY[val] || 1) } : null) : c) : row.slice()); return Object.assign({}, r, { grid }); }); setNotice(''); setError(''); };
+      const onQty = (ri, ci, qty) => { patchActiveRow((r) => { const grid = r.grid.map((row, y) => y === ri ? row.map((c, x) => x === ci ? (c ? Object.assign({}, c, { qty }) : c) : c) : row.slice()); return Object.assign({}, r, { grid }); }); setNotice(''); setError(''); };
       const changeDim = (key, val) => {
-        if (!draft) return;
-        const n = Math.max(1, Math.min(8, parseInt(val, 10) || 1));
-        const nl = key === 'layers' ? n : draft.layers; const nc = key === 'columns' ? n : draft.columns;
-        const ng = Array.from({ length: nl }, (_, r) => Array.from({ length: nc }, (_, c) => (r < draft.layers && c < draft.columns && draft.grid[r] && draft.grid[r][c]) ? draft.grid[r][c] : null));
-        setDraft(Object.assign({}, draft, { layers: nl, columns: nc, grid: ng })); setNotice(''); setError('');
+        patchActiveRow((r) => {
+          const n = Math.max(1, Math.min(8, parseInt(val, 10) || 1));
+          const nl = key === 'layers' ? n : r.layers; const nc = key === 'columns' ? n : r.columns;
+          const ng = Array.from({ length: nl }, (_, y) => Array.from({ length: nc }, (_, x) => (y < r.layers && x < r.columns && r.grid[y] && r.grid[y][x]) ? r.grid[y][x] : null));
+          return Object.assign({}, r, { layers: nl, columns: nc, grid: ng });
+        });
+        setNotice(''); setError('');
       };
-      const onCell = (ri, ci, val) => {
-        if (!draft) return;
-        const ng = draft.grid.map((row, r) => r === ri ? row.map((v, c) => c === ci ? val : v) : row.slice());
-        setDraft(Object.assign({}, draft, { grid: ng })); setNotice(''); setError('');
+      const applyExample = () => { patchActiveRow((r) => ({ id: r.id, name: r.name, layers: 4, columns: 4, grid: SHELF_EXAMPLE_4X4.map((row) => row.map((sku) => ({ sku, qty: SKU_DEFAULT_QTY[sku] || 1 }))) })); setNotice('已套用当前排的四排四层示例（4 层 × 4 格口，每个格口一堆多件），点击「保存门店」后生效。'); setError(''); };
+      const addRow = () => {
+        if (!draft || draft.rows.length >= 8) return;
+        const id = 'row_' + Date.now().toString(36) + '_' + (draft.rows.length + 1);
+        const nr = { id, name: '第 ' + (draft.rows.length + 1) + ' 排货架', layers: 4, columns: 4, grid: Array.from({ length: 4 }, () => [null, null, null, null]) };
+        setDraft(Object.assign({}, draft, { rows: [...draft.rows, nr] })); setActiveRowId(id); setView('2d'); setNotice('已添加「' + nr.name + '」，请在二维网格中配置每个格口的 SKU 与堆放件数，再保存门店。'); setError('');
       };
-      const applyExample = () => { setDraft(Object.assign({}, draft, { layers: 4, columns: 4, grid: SHELF_EXAMPLE_4X4.map((r) => r.slice()) })); setNotice('已套用四排四层示例布局，点击「保存货架」后生效。'); setError(''); };
-      const resetDraft = () => { if (!saved) return; setDraft(cloneShelf(saved)); setError(''); setNotice('已恢复到上次保存的版本。'); };
-      const saveShelf = async () => {
+      const deleteRow = () => {
+        if (!draft || !activeRow || draft.rows.length <= 1) return;
+        if (typeof window !== 'undefined' && window.confirm && !window.confirm('确定删除「' + activeRow.name + '」吗？点击「保存门店」后生效。')) return;
+        const rest = draft.rows.filter((r) => r.id !== activeRow.id); setDraft(Object.assign({}, draft, { rows: rest })); setActiveRowId(rest[0].id); setNotice('已删除「' + activeRow.name + '」，点击「保存门店」后生效。'); setError('');
+      };
+      const resetDraft = () => { if (!savedStore) return; setDraft(cloneStore(savedStore)); if (!savedStore.rows.some((r) => r.id === activeRowId)) setActiveRowId(savedStore.rows[0] ? savedStore.rows[0].id : ''); setError(''); setNotice('已恢复到上次保存的门店版本。'); };
+      const saveStore = async () => {
         if (!draft || saving) return;
-        const nm = draft.name.trim(); if (!nm) { setError('请填写货架名称。'); return; }
+        const nm = String(draft.name || '').trim(); if (!nm) { setError('请填写门店名称。'); return; }
+        for (const r of draft.rows) {
+          if (!String(r.name || '').trim()) { setError('请填写每排货架的名称。'); return; }
+          for (let y = 0; y < r.layers; y += 1) for (let x = 0; x < r.columns; x += 1) {
+            const c = r.grid[y] && r.grid[y][x];
+            if (c && c.sku) { const q = Number(c.qty); if (!Number.isInteger(q) || q < 1 || q > 999) { setError(r.name + ' 的 ' + 'L' + (y + 1) + '-C' + (x + 1) + ' 堆放件数需为 1–999 的整数。'); return; } }
+          }
+        }
         setSaving(true); setError(''); setNotice('');
         try {
-          const d = await api('/shelves', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: draft.id, name: nm, layers: draft.layers, columns: draft.columns, grid: draft.grid }) });
-          setShelves(d.shelves || []); const savedNow = (d.shelves || []).find((x) => x.id === d.shelf.id) || d.shelf;
-          setActiveId(savedNow.id); setDraft(cloneShelf(savedNow)); setSavedSnapshot(snapOf(savedNow));
-          setNotice('货架「' + savedNow.name + '」已保存（' + savedNow.layers + ' 层 × ' + savedNow.columns + ' 排，' + (savedNow.layers * savedNow.columns) + ' 个格口）。');
+          const body = { name: nm, rows: draft.rows.map((r) => ({ id: r.id, name: r.name.trim(), layers: r.layers, columns: r.columns, grid: r.grid.map((row) => row.map((c) => c && c.sku ? { sku: c.sku, qty: Number(c.qty) } : null)) })) };
+          const d = await api('/store', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+          const st = cloneStore(d.store); setSavedStore(cloneStore(st)); setDraft(st); setSavedSnapshot(snapOf(st));
+          if (!st.rows.some((r) => r.id === activeRowId)) setActiveRowId(st.rows[0] ? st.rows[0].id : '');
+          const ss = statsOf(st); setNotice('门店「' + st.name + '」已保存：' + ss.rows + ' 排货架 · ' + ss.filled + ' 个已配置格口 · 共 ' + ss.units + ' 件商品。');
         } catch (e) { setError(String((e && e.message) || e)); }
         finally { setSaving(false); }
       };
-      const newShelf = async () => {
-        if (creating) return;
-        if (dirty && typeof window !== 'undefined' && window.confirm && !window.confirm('当前货架有未保存修改，新建货架会先切换并丢失修改，继续吗？')) return;
-        setCreating(true); setError(''); setNotice('');
-        try {
-          const nm = '新货架 ' + (shelves.length + 1);
-          const d = await api('/shelves', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: nm, layers: 4, columns: 4, grid: Array.from({ length: 4 }, () => [null, null, null, null]) }) });
-          setShelves(d.shelves || []); const savedNow = (d.shelves || []).find((x) => x.id === d.shelf.id) || d.shelf;
-          setActiveId(savedNow.id); setDraft(cloneShelf(savedNow)); setSavedSnapshot(snapOf(savedNow)); setView('2d');
-          setNotice('已新建「' + savedNow.name + '」，请在二维网格中为每个格口选择 SKU，编辑后点击「保存货架」。');
-        } catch (e) { setError(String((e && e.message) || e)); }
-        finally { setCreating(false); }
-      };
 
       let body = null;
-      if (loading) body = h('div', { className: 'ad-card' }, h('div', { className: 'ad-loading' }, h('span', { className: 'ad-spin' }), '正在加载货架数据…'));
-      else if (!draft) body = h('div', { className: 'ad-card' }, error ? h(Alert, { type: 'error', message: '货架数据加载失败', description: error }) : h(Empty, { title: '还没有货架', description: '点击「新建货架」开始维护。' }));
+      if (loading) body = h('div', { className: 'ad-card' }, h('div', { className: 'ad-loading' }, h('span', { className: 'ad-spin' }), '正在加载门店货架数据…'));
+      else if (!draft) body = h('div', { className: 'ad-card' }, h(Alert, { type: 'error', message: '门店货架数据加载失败', description: error }), h('button', { type: 'button', className: 'ad-btn', onClick: load }, '重试'));
       else body = h('div', { className: 'ad-card' },
         h('div', { className: 'ad-editor-head' },
-          h('div', { className: 'ad-editor-name' }, h('span', { style: { fontSize: '13px', color: '#8c8c8c' } }, '货架名称'), h('input', { className: 'ad-input', value: draft.name, onChange: (e) => { setDraft(Object.assign({}, draft, { name: e.target.value })); setNotice(''); setError(''); }, maxLength: 40, placeholder: '例如：四排四层货架', 'aria-label': '货架名称' })),
+          h('div', { className: 'ad-editor-name' }, h('span', { style: { fontSize: '13px', color: '#8c8c8c' } }, '门店名称'), h('input', { className: 'ad-input', value: draft.name, onChange: (e) => { setDraft(Object.assign({}, draft, { name: e.target.value })); setNotice(''); setError(''); }, maxLength: 40, placeholder: '例如：量贩零食店（示例门店）', 'aria-label': '门店名称' })),
           h('div', { className: 'ad-editor-actions' },
             h('div', { className: 'ad-seg', role: 'tablist', 'aria-label': '货架视图' },
               h('button', { type: 'button', className: 'ad-seg-btn' + (view === '2d' ? ' is-active' : ''), onClick: () => setView('2d') }, '二维维护'),
               h('button', { type: 'button', className: 'ad-seg-btn' + (view === '3d' ? ' is-active' : ''), onClick: () => setView('3d') }, '三维查看')),
             h('button', { type: 'button', className: 'ad-btn', disabled: saving || !dirty, onClick: resetDraft }, '重置'),
-            h('button', { type: 'button', className: 'ad-btn is-primary', disabled: saving || !dirty, onClick: saveShelf }, saving ? '保存中…' : '保存货架'))),
+            h('button', { type: 'button', className: 'ad-btn is-primary', disabled: saving || !dirty, onClick: saveStore }, saving ? '保存中…' : '保存门店'))),
         h('div', { className: 'ad-dim-row' },
-          h('span', { className: 'ad-dim' }, '层数（行）', h('select', { className: 'ad-select ad-dim-select', value: draft.layers, onChange: (e) => changeDim('layers', e.target.value), 'aria-label': '层数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
-          h('span', { className: 'ad-dim' }, '排数（列）', h('select', { className: 'ad-select ad-dim-select', value: draft.columns, onChange: (e) => changeDim('columns', e.target.value), 'aria-label': '排数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
-          h('span', { className: 'ad-dim-sum' }, draft.layers + ' 层 × ' + draft.columns + ' 排 = ' + (draft.layers * draft.columns) + ' 个格口'),
-          h('button', { type: 'button', className: 'ad-btn is-text', onClick: applyExample }, '套用四排四层示例'),
-          dirty ? h('span', { className: 'ad-tag is-orange' }, '有未保存修改') : h('span', { className: 'ad-tag is-green' }, '已保存')),
-        notice ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'success', message: notice })) : null,
-        error ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'error', message: '操作未完成', description: error })) : null,
-        view === '2d'
-          ? h('div', null,
-            h(Shelf2D, { draft, onCell }),
-            h('div', { className: 'ad-legend' }, SKU_OPTIONS.map((o) => h('span', { key: o.id, className: 'ad-legend-item' }, h('i', { style: { background: o.color } }), o.name)), h('span', { className: 'ad-legend-item' }, h('i', { style: { background: '#d9d9d9' } }), '空格口'), h('span', { style: { marginLeft: 'auto' } }, '每个格口下拉选择该隔间堆放的 SKU')))
-          : h(Shelf3D, { layers: draft.layers, columns: draft.columns, grid: draft.grid }));
-
+          h('span', { className: 'ad-dim-sum' }, stats.rows + ' 排货架 · ' + stats.cells + ' 个格口'),
+          h('span', { className: 'ad-tag is-blue' }, '已配置 ' + stats.filled + ' 个格口 · 共 ' + stats.units + ' 件'),
+          h('span', { className: 'ad-tag is-orange' }, '一个格口 = 一种 SKU 的多件（堆）'),
+          dirty ? h('span', { className: 'ad-tag is-orange', style: { marginLeft: 'auto' } }, '有未保存修改') : h('span', { className: 'ad-tag is-green', style: { marginLeft: 'auto' } }, '已保存')),
+        h('div', { className: 'ad-card-title', style: { fontSize: '14px', marginBottom: '4px' } }, '门店货架排'),
+        h('div', { className: 'ad-card-desc', style: { marginBottom: '10px' } }, '一个门店可以有多排货架；点击选择当前维护的货架排，每排可以有自己的层数、每层格口数与商品数量。'),
+        h('div', { className: 'ad-shelf-list' },
+          draft.rows.map((r, idx) => { const rs = rowStats(r); return h('button', { key: r.id, type: 'button', className: 'ad-shelf-item' + (r.id === activeRowId ? ' is-active' : ''), onClick: () => { setActiveRowId(r.id); setNotice(''); setError(''); }, 'aria-pressed': r.id === activeRowId },
+            h('div', { className: 'ad-shelf-item-name' }, r.name),
+            h('div', { className: 'ad-shelf-item-meta' }, r.layers + ' 层 × ' + r.columns + ' 格 · ' + (r.layers * r.columns) + ' 个格口 · ' + rs.units + ' 件')); }),
+          h('button', { type: 'button', className: 'ad-shelf-item ad-shelf-new', onClick: addRow, disabled: draft.rows.length >= 8, title: draft.rows.length >= 8 ? '最多 8 排货架' : '' }, '+ 添加货架排')),
+        h('div', { className: 'ad-divider-line' }),
+        activeRow ? h(React.Fragment, null,
+          h('div', { className: 'ad-editor-head', style: { marginBottom: '10px' } },
+            h('div', { className: 'ad-editor-name' }, h('span', { style: { fontSize: '13px', color: '#8c8c8c' } }, '当前排名称'), h('input', { className: 'ad-input', value: activeRow.name, onChange: (e) => { patchActiveRow((r) => Object.assign({}, r, { name: e.target.value })); setNotice(''); setError(''); }, maxLength: 40, 'aria-label': '当前排名称' }),
+              h('button', { type: 'button', className: 'ad-btn is-text', disabled: draft.rows.length <= 1, onClick: deleteRow, title: draft.rows.length <= 1 ? '门店至少保留一排货架' : '删除当前排' }, '删除本排')),
+            h('div', { className: 'ad-editor-actions' }, h('span', { className: 'ad-tag is-blue' }, '正在维护：' + activeRow.name))),
+          h('div', { className: 'ad-dim-row' },
+            h('span', { className: 'ad-dim' }, '层数（行）', h('select', { className: 'ad-select ad-dim-select', value: activeRow.layers, onChange: (e) => changeDim('layers', e.target.value), 'aria-label': '层数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
+            h('span', { className: 'ad-dim' }, '每层格口数（列）', h('select', { className: 'ad-select ad-dim-select', value: activeRow.columns, onChange: (e) => changeDim('columns', e.target.value), 'aria-label': '每层格口数' }, Array.from({ length: 8 }, (_, i) => h('option', { key: i + 1, value: i + 1 }, i + 1)))),
+            h('span', { className: 'ad-dim-sum' }, activeRow.layers + ' 层 × ' + activeRow.columns + ' 格 = ' + (activeRow.layers * activeRow.columns) + ' 个格口'),
+            h('button', { type: 'button', className: 'ad-btn is-text', onClick: applyExample }, '套用四排四层示例'),
+            h('span', { className: 'ad-tag' }, '本排已配置 ' + rowStats(activeRow).filled + ' 格 · ' + rowStats(activeRow).units + ' 件')),
+          notice ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'success', message: notice })) : null,
+          error ? h('div', { style: { marginBottom: '12px' } }, h(Alert, { type: 'error', message: '操作未完成', description: error })) : null,
+          view === '2d'
+            ? h('div', null,
+              h(Shelf2D, { row: activeRow, onSku, onQty }),
+              h('div', { className: 'ad-legend' }, SKU_OPTIONS.map((o) => h('span', { key: o.id, className: 'ad-legend-item' }, h('i', { style: { background: o.color } }), o.name, h('span', { style: { color: '#bfbfbf' } }, '默认 ' + SKU_DEFAULT_QTY[o.id] + ' 件'))), h('span', { className: 'ad-legend-item' }, h('i', { style: { background: '#d9d9d9' } }), '空格口'), h('span', { style: { marginLeft: 'auto' } }, '每个格口：下拉选 1 种 SKU + 填这一堆的件数')))
+            : h(Shelf3D, { rows: draft.rows, activeId: activeRowId })) : null);
       return h('div', { className: 'ad-stack' },
-        h(Alert, { type: 'info', message: '货架维护 · 二维编辑 / 三维查看',
-          description: '按量贩零食店常见货架样式：亮黄色钢架、4 层敞口层板、磨砂分隔板、黄色价签条与整堆同款包装。在二维网格中逐格维护「每层每排是什么 SKU」，层数/排数可调（1–8）；保存前可切到三维查看立体效果，拖拽旋转、滑块调整视角与缩放。数据保存在本机 data/shelf_maintenance.json，不自动改动识别用 planogram。' }),
-        h('div', { className: 'ad-card' },
-          h('div', { className: 'ad-card-head' },
-            h('div', null, h('div', { className: 'ad-card-title' }, '货架列表'), h('div', { className: 'ad-card-desc' }, '共 ' + shelves.length + ' 个货架 · 点击切换，可维护多个货架')),
-            h('button', { type: 'button', className: 'ad-btn is-primary', onClick: newShelf, disabled: creating || saving }, creating ? '正在新建…' : '+ 新建货架')),
-          loading ? h('div', { className: 'ad-loading' }, h('span', { className: 'ad-spin' }), '正在加载货架…')
-            : shelves.length ? h('div', { className: 'ad-shelf-list' }, shelves.map((s) => h('button', { key: s.id, type: 'button', className: 'ad-shelf-item' + (s.id === activeId ? ' is-active' : ''), onClick: () => selectShelf(s), 'aria-pressed': s.id === activeId },
-              h('div', { className: 'ad-shelf-item-name' }, s.name),
-              h('div', { className: 'ad-shelf-item-meta' }, s.layers + ' 层 × ' + s.columns + ' 排 · ' + (s.layers * s.columns) + ' 个格口 · ' + (s.updated_at || '—')))))
-              : h('div', { className: 'ad-form-tip' }, '还没有货架，点击右上角「+ 新建货架」开始维护。')),
-        !loading ? (error && !draft ? h('div', { className: 'ad-card' }, h(Alert, { type: 'error', message: '货架数据加载失败', description: error }), h('button', { type: 'button', className: 'ad-btn', onClick: load }, '重试')) : body) : null);
+        h(Alert, { type: 'info', message: '门店货架维护 · 多排货架 × 多层格口 × 每格一堆同款多件',
+          description: '一个门店可维护多排货架；每一排可单独设置层数、每层格口数与每个格口的 SKU 和堆放件数（例如一个格口放 20 个乡巴佬卤蛋、12 袋乐事）。二维网格逐格维护；三维查看支持「门店全览」同时查看多排货架，也支持「当前排」放大查看，拖拽旋转、视角预设与缩放。数据存本机 data/shelf_maintenance.json，不自动改动识别用 planogram。' }),
+        body);
     }
 
     function ShelfPage() {
@@ -857,7 +905,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ad-top-right' },
               h('span', { className: 'ad-tag is-green' }, h('span', { className: 'ad-dot', style: { background: '#52c41a' } }), '本地推理 · 图片不上传'),
               h('span', { className: 'ad-tag' }, '119 维颜色特征'),
-              h('span', { className: 'ad-tag is-blue' }, 'v0.5.1'))),
+              h('span', { className: 'ad-tag is-blue' }, 'v0.6.0'))),
           h('div', { className: 'ad-tabs-card' },
             h('div', { className: 'ad-tabs-nav', role: 'tablist', 'aria-label': '货架陈列识别功能' },
               h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'register', className: 'ad-tab' + (tab === 'register' ? ' is-active' : ''), onClick: () => setTab('register') },

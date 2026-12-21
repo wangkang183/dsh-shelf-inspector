@@ -1,69 +1,328 @@
 {
- "version": 1,
- "activeId": "shelf_4x4",
- "updated_at": "2026-12-21 09:38:15",
- "shelves": [
+ "version": 2,
+ "id": "store_main",
+ "name": "量贩零食店（示例门店）",
+ "updated_at": "2026-12-21 10:37:20",
+ "rows": [
   {
-   "id": "shelf_4x4",
-   "name": "四排四层货架（量贩零食店）",
+   "id": "row_1",
+   "name": "第 1 排货架 · 薯片与卤蛋",
    "layers": 4,
    "columns": 4,
    "grid": [
     [
-     "lays_original",
-     "lays_cucumber",
-     "oreo_original",
-     "xiangbala_egg"
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     }
     ],
     [
-     "xiangbala_egg",
-     "lays_original",
-     "lays_cucumber",
-     "oreo_original"
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     }
     ],
     [
-     "lays_cucumber",
-     "oreo_original",
-     "xiangbala_egg",
-     "lays_original"
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     }
     ],
     [
-     "oreo_original",
-     "xiangbala_egg",
-     "lays_original",
-     "lays_cucumber"
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     }
     ]
-   ],
-   "updated_at": "2026-12-21 09:38:15"
+   ]
   },
   {
-   "id": "recognition_c",
-   "name": "货架 C · 识别场景（4 层 × 3 隔间）",
+   "id": "row_2",
+   "name": "第 2 排货架 · 卤蛋与饼干",
    "layers": 4,
-   "columns": 3,
+   "columns": 4,
    "grid": [
     [
-     "lays_original",
-     "lays_cucumber",
-     "xiangbala_egg"
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     }
     ],
     [
-     "xiangbala_egg",
-     "oreo_original",
-     "lays_original"
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     }
     ],
     [
-     "lays_cucumber",
-     "lays_original",
-     "oreo_original"
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     }
     ],
     [
-     "oreo_original",
-     "xiangbala_egg",
-     "lays_cucumber"
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     }
     ]
-   ],
-   "updated_at": "2026-12-21 09:38:15"
+   ]
+  },
+  {
+   "id": "row_3",
+   "name": "第 3 排货架 · 饼干与薯片",
+   "layers": 4,
+   "columns": 4,
+   "grid": [
+    [
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     }
+    ],
+    [
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     }
+    ],
+    [
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     },
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     }
+    ],
+    [
+     {
+      "sku": "lays_original",
+      "qty": 12
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 12
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 8
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 20
+     }
+    ]
+   ]
+  },
+  {
+   "id": "row_4",
+   "name": "第 4 排货架 · 综合休食",
+   "layers": 4,
+   "columns": 4,
+   "grid": [
+    [
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     }
+    ],
+    [
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     }
+    ],
+    [
+     {
+      "sku": "lays_original",
+      "qty": 16
+     },
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     }
+    ],
+    [
+     {
+      "sku": "lays_cucumber",
+      "qty": 16
+     },
+     {
+      "sku": "oreo_original",
+      "qty": 12
+     },
+     {
+      "sku": "xiangbala_egg",
+      "qty": 24
+     },
+     {
+      "sku": "lays_original",
+      "qty": 16
+     }
+    ]
+   ]
   }
  ]
 }

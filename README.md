@@ -8,6 +8,8 @@
 > - 插件与左侧栏页面已切换到 v2；下文 v0.1 的四 SKU 排面级章节保留为历史记录，不再作为当前识别口径。
 
 
+
+> **2026-12-21 工作台 v0.6（门店多排货架 + 每格堆多件）**：一个门店支持多排货架；内置「量贩零食店（示例门店）」4 排货架 × 4 层 × 4 格口 = 64 个格口、共 960 件。每排可独立改名/增减层数与每层格口数，每格口 = 1 种 SKU + 堆放件数（1–999，如一堆 20 个卤蛋、12 袋乐事）。二维网格逐格维护 SKU 与数量，支持添加/删除货架排、保存门店；三维查看新增「门店全览」同时显示多排货架与「当前排」放大，黄色钢架/亚克力隔板/真实包装堆叠与 `×N` 件数价签。数据存 `data/shelf_maintenance.json`（version 2）。截图：[门店维护总览](outputs/shelf_maintenance_2d.png)、[SKU+数量网格](outputs/shelf_maintenance_2d_grid.png)、[三维门店全览](outputs/shelf_maintenance_3d.png)。
 > **2026-12-21 工作台 v0.5（三 Tab · 货架维护）**：新增 **货架维护** 页签。内置「四排四层货架（量贩零食店）」4 层 × 4 排 = 16 个格口与「货架 C · 识别场景」4 × 3；**二维维护** 用网格逐格下拉选择 SKU（空格口可选），可改层数/排数（1–8）、套用四排四层示例、新建/重置/保存；**三维查看** 参照量贩零食店公开实拍/资料改成零食店陈列道具样式：亮黄色钢架与灯箱招牌、米白层板、磨砂亚克力分隔板、黄色价签条，每格用真实包装图成堆摆放（乐事 4 袋 / 卤蛋 5 袋 / 奥利奥 3 盒叠放），支持拖拽旋转、视角预设、水平/俯仰/缩放滑块与悬停提示。数据存 `data/shelf_maintenance.json`（不覆盖识别用 planogram）。截图：[outputs/shelf_maintenance_2d.png](outputs/shelf_maintenance_2d.png)、[outputs/shelf_maintenance_3d.png](outputs/shelf_maintenance_3d.png)。
 > **2026-12-17 工作台 v0.4（Ant Design 风格 · 双 Tab）**：左侧栏「货架陈列识别」改为 Ant Design 风格的两 Tab 页面。**特征录入**：上传单个商品特征图 + 单个格口（堆头）特征图 → 提取颜色构成与 119 维特征，生成商品特征信息并展示在列表中（内置 4 个 SKU，支持手动新增）。**真实验证**：上传一张验证图片 → 显示预测商品、置信度、全部 5 类概率与期望一致判定。实现：`dsh-shelf-inspector/client.js`、`dsh-shelf-inspector/index.js`、`scripts/shelf_feature_ops.py`、`data/feature_entries/`。
 
